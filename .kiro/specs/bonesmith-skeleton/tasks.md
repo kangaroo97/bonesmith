@@ -38,23 +38,23 @@
 
 ## Phase 2: App 1 — Haunted House
 
-- [ ] **7. Create app-haunted-house/index.html from skeleton shell**
+- [x] **7. Create app-haunted-house/index.html from skeleton shell**
   _Requirements: 5.1, 6.1_
   - Copy skeleton/index.html structure
   - Update embedded JSON with Halloween event content
   - Add costume contest section
 
-- [ ] **8. Create app-haunted-house/theme.css — Spooky theme tokens**
+- [x] **8. Create app-haunted-house/theme.css — Spooky theme tokens**
   _Requirements: 3.2, 3.3_
   - Override color tokens with dark, orange-accented palette
   - Verify contrast ratios meet WCAG AA
 
-- [ ] **9. Create app-haunted-house/content.json — Halloween event content**
+- [x] **9. Create app-haunted-house/content.json — Halloween event content**
   _Requirements: 2.1, 5.1_
   - Schedule data, RSVP form fields, costume contest options
   - Spooky copy throughout
 
-- [ ] **10. Create app-haunted-house/app.js — RSVP and voting interactivity**
+- [x] **10. Create app-haunted-house/app.js — RSVP and voting interactivity**
   _Requirements: 5.1, 5.3_
   - RSVP form submission with localStorage persistence (bonesmith:haunted-house:rsvp)
   - Costume contest voting with localStorage (bonesmith:haunted-house:votes)
@@ -62,23 +62,23 @@
 
 ## Phase 3: App 2 — Toolkit Store
 
-- [ ] **11. Create app-toolkit-store/index.html from skeleton shell**
+- [x] **11. Create app-toolkit-store/index.html from skeleton shell**
   _Requirements: 5.2, 6.1_
   - Copy skeleton/index.html structure
   - Update embedded JSON with digital product content
   - Add sample download section
 
-- [ ] **12. Create app-toolkit-store/theme.css — Clean commerce theme tokens**
+- [x] **12. Create app-toolkit-store/theme.css — Clean commerce theme tokens**
   _Requirements: 3.2, 3.3_
   - Override color tokens with professional, trust-inspiring palette
   - Verify contrast ratios meet WCAG AA
 
-- [ ] **13. Create app-toolkit-store/content.json — Digital product content**
+- [x] **13. Create app-toolkit-store/content.json — Digital product content**
   _Requirements: 2.1, 5.2_
   - Pricing tiers, FAQ entries, feature cards
   - Commerce-focused copy
 
-- [ ] **14. Create app-toolkit-store/app.js — Pricing toggle and download tracking**
+- [x] **14. Create app-toolkit-store/app.js — Pricing toggle and download tracking**
   _Requirements: 5.2, 5.3_
   - Pricing toggle (monthly/annual or similar)
   - Sample download tracking with localStorage (bonesmith:toolkit-store:downloads)
@@ -86,14 +86,14 @@
 
 ## Phase 4: Verification
 
-- [ ] **15. Implement tests/autotest.mjs — Zero-dependency verification script**
+- [x] **15. Implement tests/autotest.mjs — Zero-dependency verification script**
   _Requirements: 7.1, 7.2, 7.3_
   - HTML structure checks: single h1, landmarks, lang attribute, skip link
   - No external URLs in HTML/CSS/JS
   - Content JSON validity and required keys
   - Theme token presence and contrast ratio validation
 
-- [ ] **16. Run autotest and fix all failures**
+- [x] **16. Run autotest and fix all failures**
   _Requirements: 7.1, 7.2, 7.3_
   - Execute `node tests/autotest.mjs`
   - Address each failure until script passes with exit code 0

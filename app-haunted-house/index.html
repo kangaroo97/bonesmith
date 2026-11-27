@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haunted House Party — Halloween Night</title>
+  <meta name="description" content="One night only: a haunted house party with a costume contest, haunted tours, and a midnight séance. RSVP to claim your spot.">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="../skeleton/skeleton.css">
+  <script type="application/json" id="bs-content">
+{
+  "cards": {
+    "heading": "Night schedule",
+    "items": [
+      {
+        "icon": "door",
+        "text": "Check in, get your wristband, and meet the house spirits (they are friendly, mostly).",
+        "title": "7:00 PM — Doors open"
+      },
+      {
+        "icon": "ghost",
+        "text": "Guided tours of the east wing every 20 minutes. Groups of eight. No running.",
+        "title": "8:00 PM — Haunted tours"
+      },
+      {
+        "icon": "trophy",
+        "text": "Vote for your favorite costume below. The winner takes home the Golden Pumpkin.",
+        "title": "10:00 PM — Costume contest"
+      },
+      {
+        "icon": "moon",
+        "text": "A candlelit séance in the library. Silence your phones — and your doubts.",
+        "title": "12:00 AM — Midnight séance"
+      }
+    ]
+  },
+  "contest": {
+    "heading": "Costume contest",
+    "intro": "Vote for the costume that deserves the Golden Pumpkin. One vote per guest; your vote is saved on this device.",
+    "options": [
+      {
+        "costume": "Victorian vampire",
+        "id": "vampire",
+        "name": "Countess Midnight"
+      },
+      {
+        "costume": "Classic bedsheet ghost, elevated",
+        "id": "ghost",
+        "name": "The Sheet Ghost"
+      },
+      {
+        "costume": "Swamp witch with real moss",
+        "id": "witch",
+        "name": "Morgana Hex"
+      },
+      {
+        "costume": "Full skeleton suit, glow-in-the-dark",
+        "id": "skeleton",
+        "name": "Sir Bones"
+      }
+    ]
+  },
+  "faq": {
+    "heading": "Before you knock",
+    "items": [
+      {
+        "a": "Spooky, not terrifying. Jump scares are mild and the east wing tour can be skipped.",
+        "q": "Is it scary?"
+      },
+      {
+        "a": "Guests 13+ with an adult. The séance is adults only.",
+        "q": "Can kids come?"
+      },
+      {
+        "a": "Street parking on Elm Street. The driveway is reserved for hearses.",
+        "q": "Where do I park?"
+      }
+    ]
+  },
+  "footer": {
+    "links": [
+      {
+        "href": "#schedule",
+        "label": "Schedule"
+      },
+      {
+        "href": "#rsvp",
+        "label": "RSVP"
+      },
+      {
+        "href": "#faq",
+        "label": "FAQ"
+      }
+    ],
+    "text": "Haunted House Party — one night only, October 31. Built with Bonesmith."
+  },
+  "form": {
+    "fields": [
+      {
+        "label": "Your name",
+        "name": "name",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "label": "Number of guests (including you)",
+        "name": "guests",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "label": "Your costume (optional)",
+        "name": "costume",
+        "required": false,
+        "type": "text"
+      }
+    ],
+    "heading": "RSVP",
+    "submit": "Save my spot",
+    "success": "You are on the list. See you at sundown — if you dare."
+  },
+  "hero": {
+    "body": "Friday, October 31. Doors creak open at 7 PM. Haunted tours, a costume contest with a real trophy, and a séance at midnight. Costumes required — courage optional.",
+    "cta": {
+      "href": "#rsvp",
+      "label": "RSVP now"
+    },
+    "heading": "The house wakes at sundown."
+  },
+  "nav": {
+    "links": [
+      {
+        "href": "#schedule",
+        "label": "Schedule"
+      },
+      {
+        "href": "#contest",
+        "label": "Costume Contest"
+      },
+      {
+        "href": "#rsvp",
+        "label": "RSVP"
+      },
+      {
+        "href": "#faq",
+        "label": "FAQ"
+      }
+    ],
+    "logo": "Haunted House Party"
+  },
+  "site": {
+    "description": "One night only: a haunted house party with a costume contest, haunted tours, and a midnight séance. RSVP to claim your spot.",
+    "title": "Haunted House Party — Halloween Night"
+  }
+}
+  </script>
+</head>
+<body>
+  <!-- Hidden SVG sprite sheet for icons -->
+  <svg aria-hidden="true" style="display: none;">
+    <symbol id="icon-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 21h18"></path>
+      <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path>
+      <circle cx="15" cy="12" r="1"></circle>
+    </symbol>
+    <symbol id="icon-ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 10h.01"></path>
+      <path d="M15 10h.01"></path>
+      <path d="M12 2a8 8 0 0 0-8 8v12l3-3 2 2 3-3 3 3 2-2 3 3V10a8 8 0 0 0-8-8z"></path>
+    </symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+      <path d="M4 22h16"></path>
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+    </symbol>
+  </svg>
+
+  <!-- Skip link (first focusable element) -->
+  <a href="#main" class="bs-skip-link">Skip to content</a>
+
+  <!-- Header with navigation -->
+  <header class="bs-header">
+    <nav class="bs-nav" aria-label="Main navigation">
+      <a class="bs-nav__logo" href="#">Haunted House Party</a>
+      <button class="bs-nav__toggle" type="button" aria-expanded="false" aria-controls="bs-nav-menu">
+        <span class="bs-nav__toggle-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Toggle menu</span>
+      </button>
+      <ul id="bs-nav-menu" class="bs-nav__menu" role="list">
+        <li><a class="bs-nav__link" href="#schedule">Schedule</a></li>
+        <li><a class="bs-nav__link" href="#contest">Costume Contest</a></li>
+        <li><a class="bs-nav__link" href="#rsvp">RSVP</a></li>
+        <li><a class="bs-nav__link" href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main content -->
+  <main id="main">
+    <!-- Hero section (contains the single h1) -->
+    <section class="bs-hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading">The house wakes at sundown.</h1>
+      <p class="bs-hero__body">Friday, October 31. Doors creak open at 7 PM. Haunted tours, a costume contest with a real trophy, and a séance at midnight. Costumes required — courage optional.</p>
+      <a class="bs-hero__cta" href="#rsvp">RSVP now</a>
+    </section>
+
+    <!-- Schedule section (cards) -->
+    <section id="schedule" class="bs-cards" aria-labelledby="cards-heading">
+      <h2 id="cards-heading">Night schedule</h2>
+      <ul class="bs-cards__grid" role="list">
+        <li class="bs-card">
+          <svg class="bs-card__icon" aria-hidden="true"><use href="#icon-door"></use></svg>
+          <h3 class="bs-card__title">7:00 PM — Doors open</h3>
+          <p class="bs-card__text">Check in, get your wristband, and meet the house spirits (they are friendly, mostly).</p>
+        </li>
+        <li class="bs-card">
+          <svg class="bs-card__icon" aria-hidden="true"><use href="#icon-ghost"></use></svg>
+          <h3 class="bs-card__title">8:00 PM — Haunted tours</h3>
+          <p class="bs-card__text">Guided tours of the east wing every 20 minutes. Groups of eight. No running.</p>
+        </li>
+        <li class="bs-card">
+          <svg class="bs-card__icon" aria-hidden="true"><use href="#icon-trophy"></use></svg>
+          <h3 class="bs-card__title">10:00 PM — Costume contest</h3>
+          <p class="bs-card__text">Vote for your favorite costume below. The winner takes home the Golden Pumpkin.</p>
+        </li>
+        <li class="bs-card">
+          <svg class="bs-card__icon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+          <h3 class="bs-card__title">12:00 AM — Midnight séance</h3>
+          <p class="bs-card__text">A candlelit séance in the library. Silence your phones — and your doubts.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Costume Contest section -->
+    <section id="contest" class="bs-contest" aria-labelledby="contest-heading">
+      <h2 id="contest-heading">Costume contest</h2>
+      <p class="bs-contest__intro">Vote for the costume that deserves the Golden Pumpkin. One vote per guest; your vote is saved on this device.</p>
+      <form class="bs-contest__form" id="contest-form">
+        <fieldset class="bs-contest__fieldset">
+          <legend class="visually-hidden">Choose a contestant to vote for</legend>
+          <div class="bs-contest__option">
+            <input type="radio" id="contest-vampire" name="contestant" value="vampire" required>
+            <label for="contest-vampire">
+              <span class="bs-contest__name">Countess Midnight</span>
+              <span class="bs-contest__costume">Victorian vampire</span>
+            </label>
+          </div>
+          <div class="bs-contest__option">
+            <input type="radio" id="contest-ghost" name="contestant" value="ghost" required>
+            <label for="contest-ghost">
+              <span class="bs-contest__name">The Sheet Ghost</span>
+              <span class="bs-contest__costume">Classic bedsheet ghost, elevated</span>
+            </label>
+          </div>
+          <div class="bs-contest__option">
+            <input type="radio" id="contest-witch" name="contestant" value="witch" required>
+            <label for="contest-witch">
+              <span class="bs-contest__name">Morgana Hex</span>
+              <span class="bs-contest__costume">Swamp witch with real moss</span>
+            </label>
+          </div>
+          <div class="bs-contest__option">
+            <input type="radio" id="contest-skeleton" name="contestant" value="skeleton" required>
+            <label for="contest-skeleton">
+              <span class="bs-contest__name">Sir Bones</span>
+              <span class="bs-contest__costume">Full skeleton suit, glow-in-the-dark</span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="bs-contest__actions">
+          <button class="bs-contest__vote-btn" type="submit">Cast your vote</button>
+        </div>
+        <div class="bs-contest__errors" aria-live="polite" aria-atomic="true"></div>
+      </form>
+      <div class="bs-contest__results" id="contest-results" aria-live="polite" aria-atomic="true">
+        <h3 class="bs-contest__results-heading">Live results</h3>
+        <ul class="bs-contest__results-list" role="list">
+          <li class="bs-contest__result-item">
+            <span class="bs-contest__result-name">Countess Midnight</span>
+            <span class="bs-contest__result-votes" data-contestant="vampire">0 votes</span>
+          </li>
+          <li class="bs-contest__result-item">
+            <span class="bs-contest__result-name">The Sheet Ghost</span>
+            <span class="bs-contest__result-votes" data-contestant="ghost">0 votes</span>
+          </li>
+          <li class="bs-contest__result-item">
+            <span class="bs-contest__result-name">Morgana Hex</span>
+            <span class="bs-contest__result-votes" data-contestant="witch">0 votes</span>
+          </li>
+          <li class="bs-contest__result-item">
+            <span class="bs-contest__result-name">Sir Bones</span>
+            <span class="bs-contest__result-votes" data-contestant="skeleton">0 votes</span>
+          </li>
+        </ul>
+        <p class="bs-contest__vote-status" id="vote-status"></p>
+      </div>
+    </section>
+
+    <!-- RSVP Form section -->
+    <section id="rsvp" class="bs-form" aria-labelledby="form-heading">
+      <h2 id="form-heading">RSVP</h2>
+      <form class="bs-form__form" id="rsvp-form" novalidate>
+        <div class="bs-form__field">
+          <label for="form-name">Your name (required)</label>
+          <input type="text" id="form-name" name="name" required aria-invalid="false">
+        </div>
+        <div class="bs-form__field">
+          <label for="form-guests">Number of guests (including you) (required)</label>
+          <input type="number" id="form-guests" name="guests" min="1" max="100" required aria-invalid="false">
+        </div>
+        <div class="bs-form__field">
+          <label for="form-costume">Your costume (optional)</label>
+          <input type="text" id="form-costume" name="costume" aria-invalid="false">
+        </div>
+        <div class="bs-form__errors" aria-live="polite" aria-atomic="true"></div>
+        <button class="bs-form__submit" type="submit">Save my spot</button>
+      </form>
+      <div class="bs-form__guest-count" id="guest-count" aria-live="polite" aria-atomic="true"></div>
+    </section>
+
+    <!-- FAQ section -->
+    <section id="faq" class="bs-faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Before you knock</h2>
+      <dl class="bs-faq__list">
+        <div class="bs-faq__item">
+          <dt>
+            <button class="bs-faq__trigger" type="button" aria-expanded="false" aria-controls="faq-answer-1" id="faq-trigger-1">
+              Is it scary?
+            </button>
+          </dt>
+          <dd class="bs-faq__panel" id="faq-answer-1" role="region" aria-labelledby="faq-trigger-1" hidden>
+            Spooky, not terrifying. Jump scares are mild and the east wing tour can be skipped.
+          </dd>
+        </div>
+        <div class="bs-faq__item">
+          <dt>
+            <button class="bs-faq__trigger" type="button" aria-expanded="false" aria-controls="faq-answer-2" id="faq-trigger-2">
+              Can kids come?
+            </button>
+          </dt>
+          <dd class="bs-faq__panel" id="faq-answer-2" role="region" aria-labelledby="faq-trigger-2" hidden>
+            Guests 13+ with an adult. The séance is adults only.
+          </dd>
+        </div>
+        <div class="bs-faq__item">
+          <dt>
+            <button class="bs-faq__trigger" type="button" aria-expanded="false" aria-controls="faq-answer-3" id="faq-trigger-3">
+              Where do I park?
+            </button>
+          </dt>
+          <dd class="bs-faq__panel" id="faq-answer-3" role="region" aria-labelledby="faq-trigger-3" hidden>
+            Street parking on Elm Street. The driveway is reserved for hearses.
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bs-footer">
+    <p class="bs-footer__text">Haunted House Party — one night only, October 31. Built with Bonesmith.</p>
+    <nav class="bs-footer__nav" aria-label="Footer navigation">
+      <ul class="bs-footer__links" role="list">
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#rsvp">RSVP</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="../skeleton/skeleton.js"></script>
+  <script src="app.js"></script>
+
+  <!-- App-specific styles for costume contest component -->
+  <style>
+    /* Costume Contest Section */
+    .bs-contest {
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding: var(--space-6) var(--space-3);
+    }
+
+    .bs-contest h2 {
+      font-family: var(--font-display);
+      font-weight: var(--weight-display);
+      font-size: 1.75rem;
+      color: var(--color-text);
+      margin: 0 0 var(--space-3);
+    }
+
+    .bs-contest__intro {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--color-muted);
+      margin: 0 0 var(--space-5);
+      max-width: 48rem;
+    }
+
+    .bs-contest__form {
+      margin-bottom: var(--space-5);
+    }
+
+    .bs-contest__fieldset {
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .bs-contest__option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+      padding: var(--space-3);
+      background-color: var(--color-surface);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius);
+      transition: border-color 0.15s ease;
+    }
+
+    .bs-contest__option:has(input:checked) {
+      border-color: var(--color-accent);
+    }
+
+    .bs-contest__option input[type="radio"] {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      accent-color: var(--color-accent);
+      cursor: pointer;
+    }
+
+    .bs-contest__option input[type="radio"]:focus {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+
+    .bs-contest__option label {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .bs-contest__name {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: var(--weight-display);
+      font-size: 1.125rem;
+      color: var(--color-text);
+      margin-bottom: var(--space-1);
+    }
+
+    .bs-contest__costume {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--color-muted);
+    }
+
+    .bs-contest__actions {
+      margin-top: var(--space-4);
+    }
+
+    .bs-contest__vote-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-3) var(--space-5);
+      background-color: var(--color-accent);
+      color: var(--color-accent-ink);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .bs-contest__vote-btn:hover {
+      background-color: var(--color-text);
+      color: var(--color-bg);
+    }
+
+    .bs-contest__vote-btn:focus {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+
+    .bs-contest__errors {
+      margin-top: var(--space-3);
+      color: var(--color-focus);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+    }
+
+    .bs-contest__results {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+    }
+
+    .bs-contest__results-heading {
+      font-family: var(--font-display);
+      font-weight: var(--weight-display);
+      font-size: 1.25rem;
+      color: var(--color-text);
+      margin: 0 0 var(--space-4);
+    }
+
+    .bs-contest__results-list {
+      list-style: none;
+      margin: 0 0 var(--space-4);
+      padding: 0;
+    }
+
+    .bs-contest__result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .bs-contest__result-item:last-child {
+      border-bottom: none;
+    }
+
+    .bs-contest__result-name {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--color-text);
+    }
+
+    .bs-contest__result-votes {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--color-muted);
+    }
+
+    .bs-contest__vote-status {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--color-accent);
+      margin: 0;
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* RSVP Guest Count */
+    .bs-form__guest-count {
+      margin-top: var(--space-4);
+    }
+
+    .bs-form__guest-count-text {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--color-muted);
+      margin: 0;
+    }
+
+    /* Form success message */
+    .bs-form__success {
+      padding: var(--space-4);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius);
+    }
+
+    .bs-form__success p {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--color-text);
+      margin: 0;
+    }
+  </style>
+</body>
+</html>

@@ -100,7 +100,8 @@
         ],
         "name": "Free Sample",
         "period": "one-time",
-        "price": "$0"
+        "price": "$0",
+        "ctaHref": "#sample"
       },
       {
         "cta": "Get the toolkit",
@@ -113,7 +114,8 @@
         ],
         "name": "Complete Toolkit",
         "period": "one-time",
-        "price": "$24"
+        "price": "$24",
+        "ctaHref": "#checkout-complete"
       },
       {
         "cta": "Get toolkit + review",
@@ -125,7 +127,8 @@
         ],
         "name": "Toolkit + Review",
         "period": "one-time",
-        "price": "$59"
+        "price": "$59",
+        "ctaHref": "#checkout-review"
       }
     ]
   },
