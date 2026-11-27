@@ -1,0 +1,167 @@
+{
+  "cards": {
+    "heading": "What you get",
+    "items": [
+      {
+        "icon": "bolt",
+        "text": "Plain HTML, CSS, and JS. No bundler, no hydration, no waiting.",
+        "title": "Instant load"
+      },
+      {
+        "icon": "lock",
+        "text": "No platform, no tracking, no monthly bill. Host it anywhere, including a USB stick.",
+        "title": "Fully yours"
+      },
+      {
+        "icon": "eye",
+        "text": "WCAG AA contrast, keyboard-operable controls, landmarks, and a skip link on every page.",
+        "title": "Accessible by default"
+      },
+      {
+        "icon": "layers",
+        "text": "Every word lives in JSON. Re-write a whole site without touching markup.",
+        "title": "Content as data"
+      }
+    ]
+  },
+  "chart": {
+    "bars": [
+      {
+        "label": "Typical framework site",
+        "value": 480
+      },
+      {
+        "label": "Bonesmith skeleton",
+        "value": 38
+      },
+      {
+        "label": "Bonesmith app",
+        "value": 44
+      }
+    ],
+    "heading": "Page weight comparison",
+    "summary": "Bar chart: a typical framework site weighs about 480 KB, the Bonesmith skeleton 38 KB, and a Bonesmith app 44 KB.",
+    "unit": "KB"
+  },
+  "faq": {
+    "heading": "Questions",
+    "items": [
+      {
+        "a": "No. The skeleton is plain files. Node is only used for the optional autotest script.",
+        "q": "Do I need Node or npm?"
+      },
+      {
+        "a": "Yes. Every page embeds its content JSON, so it renders fully from file:// with no server.",
+        "q": "Can I use it offline?"
+      },
+      {
+        "a": "Edit theme.css. Components read colors, spacing, and fonts from CSS custom properties only.",
+        "q": "How do I change the look?"
+      }
+    ]
+  },
+  "footer": {
+    "links": [
+      {
+        "href": "#features",
+        "label": "Skeleton"
+      },
+      {
+        "href": "#pricing",
+        "label": "Pricing"
+      },
+      {
+        "href": "#faq",
+        "label": "FAQ"
+      }
+    ],
+    "text": "Bonesmith — a zero-dependency static-site skeleton. MIT licensed."
+  },
+  "form": {
+    "fields": [
+      {
+        "label": "Your name",
+        "name": "name",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "label": "Email address",
+        "name": "email",
+        "required": true,
+        "type": "email"
+      },
+      {
+        "label": "What will you build?",
+        "name": "message",
+        "required": false,
+        "type": "textarea"
+      }
+    ],
+    "heading": "Get started",
+    "submit": "Send",
+    "success": "Thanks! Your message was saved locally (this demo has no server)."
+  },
+  "hero": {
+    "body": "Bonesmith is a zero-dependency static-site template. No framework, no build step, no network calls. Edit the JSON, tweak the theme tokens, and ship a site that works anywhere — even offline.",
+    "cta": {
+      "href": "#features",
+      "label": "See the components"
+    },
+    "heading": "One skeleton. Every site."
+  },
+  "nav": {
+    "links": [
+      {
+        "href": "#features",
+        "label": "Features"
+      },
+      {
+        "href": "#pricing",
+        "label": "Pricing"
+      },
+      {
+        "href": "#faq",
+        "label": "FAQ"
+      },
+      {
+        "href": "#signup",
+        "label": "Get started"
+      }
+    ],
+    "logo": "Bonesmith"
+  },
+  "pricing": {
+    "heading": "Simple pricing",
+    "tiers": [
+      {
+        "cta": "Download free",
+        "featured": false,
+        "features": [
+          "Full template",
+          "All components",
+          "MIT license"
+        ],
+        "name": "Skeleton",
+        "period": "forever",
+        "price": "$0"
+      },
+      {
+        "cta": "Download free",
+        "featured": true,
+        "features": [
+          "Everything in Skeleton",
+          "Two example apps",
+          "Autotest suite"
+        ],
+        "name": "Skeleton + Apps",
+        "period": "forever",
+        "price": "$0"
+      }
+    ]
+  },
+  "site": {
+    "description": "A zero-dependency static-site skeleton. Swap the JSON and the theme tokens, get a new site.",
+    "title": "Bonesmith Skeleton"
+  }
+}

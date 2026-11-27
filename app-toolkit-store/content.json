@@ -1,0 +1,141 @@
+{
+  "cards": {
+    "heading": "What's inside",
+    "items": [
+      {
+        "icon": "chart",
+        "text": "See money in and out by week, with a 13-week rolling forecast built in.",
+        "title": "Cash Flow Tracker"
+      },
+      {
+        "icon": "tag",
+        "text": "Work backward from your target margin to a price that actually covers costs.",
+        "title": "Pricing Calculator"
+      },
+      {
+        "icon": "calendar",
+        "text": "Goals, milestones, and a weekly review page that takes ten minutes.",
+        "title": "Quarterly Planner"
+      },
+      {
+        "icon": "check",
+        "text": "Google Sheets and LibreOffice ready. No macros, no add-ons, no subscription.",
+        "title": "Works everywhere"
+      }
+    ]
+  },
+  "faq": {
+    "heading": "Questions",
+    "items": [
+      {
+        "a": "Google Sheets (free) or LibreOffice (free). Microsoft Excel also opens them, though we test primarily in Sheets and LibreOffice.",
+        "q": "What do I need to open the files?"
+      },
+      {
+        "a": "No. One payment, yours forever, including future updates to the toolkit.",
+        "q": "Is this a subscription?"
+      },
+      {
+        "a": "Start with the free sample. If the lite version doesn't help, the full one won't either — no hard feelings.",
+        "q": "What if it doesn't fit my business?"
+      }
+    ]
+  },
+  "footer": {
+    "links": [
+      {
+        "href": "#products",
+        "label": "Products"
+      },
+      {
+        "href": "#pricing",
+        "label": "Pricing"
+      },
+      {
+        "href": "#faq",
+        "label": "FAQ"
+      }
+    ],
+    "text": "Toolkit Store — practical digital tools for small businesses. Built with Bonesmith."
+  },
+  "hero": {
+    "body": "Ready-made spreadsheets and planners for freelancers and small shops. Know your cash flow, price with confidence, and plan the quarter — without hiring an accountant.",
+    "cta": {
+      "href": "#sample",
+      "label": "Get the free sample"
+    },
+    "heading": "Run your numbers like a pro."
+  },
+  "nav": {
+    "links": [
+      {
+        "href": "#products",
+        "label": "Products"
+      },
+      {
+        "href": "#pricing",
+        "label": "Pricing"
+      },
+      {
+        "href": "#sample",
+        "label": "Free sample"
+      },
+      {
+        "href": "#faq",
+        "label": "FAQ"
+      }
+    ],
+    "logo": "Toolkit Store"
+  },
+  "pricing": {
+    "heading": "Pricing",
+    "tiers": [
+      {
+        "cta": "Download free",
+        "featured": false,
+        "features": [
+          "Cash Flow Tracker (lite)",
+          "Setup guide PDF",
+          "Email support"
+        ],
+        "name": "Free Sample",
+        "period": "one-time",
+        "price": "$0"
+      },
+      {
+        "cta": "Get the toolkit",
+        "featured": true,
+        "features": [
+          "All three tools, full versions",
+          "Worked examples",
+          "Lifetime updates",
+          "Email support"
+        ],
+        "name": "Complete Toolkit",
+        "period": "one-time",
+        "price": "$24"
+      },
+      {
+        "cta": "Get toolkit + review",
+        "featured": false,
+        "features": [
+          "Everything in Complete",
+          "One personal spreadsheet review",
+          "Priority support"
+        ],
+        "name": "Toolkit + Review",
+        "period": "one-time",
+        "price": "$59"
+      }
+    ]
+  },
+  "sample": {
+    "body": "The lite Cash Flow Tracker, free forever. No email required — just download and open it in Google Sheets or LibreOffice.",
+    "cta": "Download the free sample",
+    "heading": "Try the free sample"
+  },
+  "site": {
+    "description": "Practical digital toolkits for small businesses: cash-flow spreadsheets, pricing calculators, and planning templates. Instant download, free sample included.",
+    "title": "Toolkit Store — Digital Products That Pay for Themselves"
+  }
+}

@@ -154,7 +154,13 @@ for (const site of SITE_DIRS) {
     } else if (content) {
       try {
         const embeddedData = JSON.parse(embedded[1]);
-        if (JSON.stringify(embeddedData) !== JSON.stringify(content)) {
+        const canon = (v) =>
+          Array.isArray(v)
+            ? v.map(canon)
+            : v && typeof v === "object"
+              ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])]))
+              : v;
+        if (JSON.stringify(canon(embeddedData)) !== JSON.stringify(canon(content))) {
           fail(htmlPath, "fallback", "embedded JSON differs from content.json");
         } else pass(htmlPath, "fallback");
       } catch (e) {

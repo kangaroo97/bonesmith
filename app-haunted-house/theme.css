@@ -1,0 +1,25 @@
+/* Haunted House Party theme — dark purple night, pumpkin orange accent.
+   Token overrides only; skeleton.css is unchanged. */
+:root {
+  --color-bg: #14101c;
+  --color-surface: #211a30;
+  --color-text: #f3ead9;
+  --color-muted: #c9bda6;
+  --color-accent: #ff8c3b;
+  --color-accent-ink: #241300;
+  --color-border: #3d3355;
+  --color-focus: #ffd23b;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --weight-display: 700;
+  --radius: 0.5rem;
+  --max-width: 68rem;
+}
