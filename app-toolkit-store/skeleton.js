@@ -113,7 +113,11 @@
       menu.innerHTML = data.links
         .map(function (link) {
           return (
-            '<li><a class="bs-nav__link" href="' + escapeHtml(link.href) + '">' + escapeHtml(link.label) + '</a></li>'
+            '<li><a class="bs-nav__link" href="' +
+            escapeHtml(safeHref(link.href)) +
+            '">' +
+            escapeHtml(link.label) +
+            '</a></li>'
           );
         })
         .join('');
@@ -143,7 +147,7 @@
     if (cta && data.cta) {
       cta.textContent = data.cta.label || '';
       if (data.cta.href) {
-        cta.setAttribute('href', data.cta.href);
+        cta.setAttribute('href', safeHref(data.cta.href));
       }
     }
   }
@@ -208,18 +212,26 @@
         container.setAttribute('aria-label', data.summary);
       }
 
-      // Calculate max value for scaling
+      // Calculate max value for scaling. Values are sanitized to finite,
+      // non-negative numbers so malformed content can never produce NaN
+      // geometry or inject markup through the value/unit text.
+      function barValue(bar) {
+        var v = Number(bar && bar.value);
+        return isFinite(v) && v > 0 ? v : 0;
+      }
       var maxVal = 0;
       data.bars.forEach(function (bar) {
-        if (bar.value > maxVal) maxVal = bar.value;
+        var v = barValue(bar);
+        if (v > maxVal) maxVal = v;
       });
+      if (maxVal <= 0) maxVal = 1;
 
       // Bar chart dimensions
       var chartWidth = 400;
       var chartHeight = 200;
       var barPadding = 20;
       var barWidth = Math.max(1, (chartWidth - (data.bars.length + 1) * barPadding) / data.bars.length);
-      var unit = data.unit || '';
+      var unit = escapeHtml(typeof data.unit === 'string' ? data.unit : '');
 
       // Generate SVG bars
       var svgContent =
@@ -234,7 +246,8 @@
         '" aria-hidden="true">';
 
       data.bars.forEach(function (bar, index) {
-        var barHeight = Math.max(1, (bar.value / maxVal) * (chartHeight - 40));
+        var value = barValue(bar);
+        var barHeight = Math.max(1, (value / maxVal) * (chartHeight - 40));
         var x = barPadding + index * (barWidth + barPadding);
         var y = chartHeight - barHeight - 20;
 
@@ -262,7 +275,7 @@
           '" y="' +
           (y - 5) +
           '" text-anchor="middle" fill="var(--color-muted)" font-size="10">' +
-          bar.value +
+          value +
           unit +
           '</text>';
       });
@@ -283,7 +296,9 @@
       if (tbody) {
         tbody.innerHTML = data.bars
           .map(function (bar) {
-            return '<tr><td>' + escapeHtml(bar.label) + '</td><td>' + bar.value + '</td></tr>';
+            var v = Number(bar && bar.value);
+            var shown = isFinite(v) ? v : 0;
+            return '<tr><td>' + escapeHtml(bar.label) + '</td><td>' + shown + '</td></tr>';
           })
           .join('');
       }
@@ -334,7 +349,7 @@
             '</p>' +
             featuresHtml +
             '<a class="bs-pricing__cta" href="' +
-            escapeHtml(tier.ctaHref || '#') +
+            escapeHtml(safeHref(tier.ctaHref || '#')) +
             '">' +
             escapeHtml(tier.cta) +
             '</a>' +
@@ -412,12 +427,15 @@
         .map(function (field) {
           var requiredAttr = field.required ? ' required' : '';
           var requiredLabel = field.required ? ' (required)' : '';
+          // The id/for slug is sanitized to a safe charset so a hostile
+          // field name can never break out of the attribute.
+          var fieldId = 'form-' + String(field.name || 'field').replace(/[^a-zA-Z0-9_-]/g, '-');
           var inputHtml;
 
           if (field.type === 'textarea') {
             inputHtml =
-              '<textarea id="form-' +
-              field.name +
+              '<textarea id="' +
+              fieldId +
               '" name="' +
               escapeHtml(field.name) +
               '"' +
@@ -427,8 +445,8 @@
             inputHtml =
               '<input type="' +
               escapeHtml(field.type) +
-              '" id="form-' +
-              field.name +
+              '" id="' +
+              fieldId +
               '" name="' +
               escapeHtml(field.name) +
               '"' +
@@ -438,8 +456,8 @@
 
           return (
             '<div class="bs-form__field">' +
-            '<label for="form-' +
-            field.name +
+            '<label for="' +
+            fieldId +
             '">' +
             escapeHtml(field.label) +
             requiredLabel +
@@ -481,7 +499,7 @@
     if (links && data.links && Array.isArray(data.links)) {
       links.innerHTML = data.links
         .map(function (link) {
-          return '<li><a href="' + escapeHtml(link.href) + '">' + escapeHtml(link.label) + '</a></li>';
+          return '<li><a href="' + escapeHtml(safeHref(link.href)) + '">' + escapeHtml(link.label) + '</a></li>';
         })
         .join('');
     }
@@ -691,6 +709,27 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#039;');
+  }
+
+  // Only allow safe link targets from content data: in-page anchors,
+  // relative paths, and http(s)/mailto/tel. Anything else (javascript:,
+  // data:, vbscript:, ...) becomes a harmless '#'.
+  function safeHref(href) {
+    if (typeof href !== 'string') return '#';
+    var trimmed = href.trim();
+    if (
+      trimmed.charAt(0) === '#' ||
+      trimmed.charAt(0) === '/' ||
+      trimmed.indexOf('./') === 0 ||
+      trimmed.indexOf('../') === 0 ||
+      /^https?:\/\//i.test(trimmed) ||
+      /^mailto:/i.test(trimmed) ||
+      /^tel:/i.test(trimmed) ||
+      /^[a-z0-9._~/-]+$/i.test(trimmed)
+    ) {
+      return trimmed;
+    }
+    return '#';
   }
 
   // ============================================================================
