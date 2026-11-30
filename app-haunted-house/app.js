@@ -7,7 +7,7 @@
  * - Uses window.Bonesmith.storage API for all persistence
  */
 
-(function() {
+(function () {
   'use strict';
 
   // Storage keys
@@ -20,13 +20,12 @@
 
   var contestForm = document.getElementById('contest-form');
   var voteStatus = document.getElementById('vote-status');
-  var resultsContainer = document.getElementById('contest-results');
 
   // Initialize vote counts from storage
   function initContest() {
     var votes = getVotes();
     updateResultsDisplay(votes);
-    
+
     // Check if user has already voted and pre-select their choice
     var userVote = getUserVote();
     if (userVote) {
@@ -78,8 +77,8 @@
   // Update the results display
   function updateResultsDisplay(votes) {
     var contestants = ['vampire', 'ghost', 'witch', 'skeleton'];
-    
-    contestants.forEach(function(id) {
+
+    contestants.forEach(function (id) {
       var voteEl = document.querySelector('[data-contestant="' + id + '"]');
       if (voteEl) {
         var count = votes[id] || 0;
@@ -91,20 +90,20 @@
   // Show vote status message
   function showVoteStatus(contestantId) {
     if (!voteStatus) return;
-    
+
     var names = {
       vampire: 'Countess Midnight',
       ghost: 'The Sheet Ghost',
       witch: 'Morgana Hex',
-      skeleton: 'Sir Bones'
+      skeleton: 'Sir Bones',
     };
-    
+
     voteStatus.textContent = 'You voted for ' + (names[contestantId] || contestantId) + '. Change your vote anytime.';
   }
 
   // Handle contest form submission
   if (contestForm) {
-    contestForm.addEventListener('submit', function(e) {
+    contestForm.addEventListener('submit', function (e) {
       e.preventDefault();
 
       var errorContainer = contestForm.querySelector('.bs-contest__errors');
@@ -114,7 +113,7 @@
 
       // Get selected contestant
       var selected = contestForm.querySelector('input[name="contestant"]:checked');
-      
+
       if (!selected) {
         if (errorContainer) {
           errorContainer.innerHTML = '<p class="bs-contest__error">Please select a contestant to vote for.</p>';
@@ -124,7 +123,7 @@
 
       // Save the vote
       var updatedVotes = saveVote(selected.value);
-      
+
       // Update display
       updateResultsDisplay(updatedVotes);
       showVoteStatus(selected.value);
@@ -163,7 +162,7 @@
 
   // Calculate total guest count
   function calculateTotalGuests(entries) {
-    return entries.reduce(function(total, entry) {
+    return entries.reduce(function (total, entry) {
       return total + (parseInt(entry.guests, 10) || 0);
     }, 0);
   }
@@ -171,26 +170,30 @@
   // Update guest count display
   function updateGuestCount() {
     if (!guestCountEl) return;
-    
+
     var entries = getRsvpEntries();
     var total = calculateTotalGuests(entries);
     var entryCount = entries.length;
-    
+
     if (total > 0) {
-      guestCountEl.innerHTML = '<p class="bs-form__guest-count-text">' + 
-        total + (total === 1 ? ' guest' : ' guests') + ' from ' + 
-        entryCount + (entryCount === 1 ? ' RSVP' : ' RSVPs') + ' so far.</p>';
+      guestCountEl.innerHTML =
+        '<p class="bs-form__guest-count-text">' +
+        total +
+        (total === 1 ? ' guest' : ' guests') +
+        ' from ' +
+        entryCount +
+        (entryCount === 1 ? ' RSVP' : ' RSVPs') +
+        ' so far.</p>';
     }
   }
 
   // Handle RSVP form submission
   if (rsvpForm) {
-    rsvpForm.addEventListener('submit', function(e) {
+    rsvpForm.addEventListener('submit', function (e) {
       e.preventDefault();
 
       var errors = [];
       var errorContainer = rsvpForm.querySelector('.bs-form__errors');
-      var formSection = document.querySelector('#rsvp.bs-form');
       var successMessage = 'You are on the list. See you at sundown — if you dare.';
 
       // Clear previous errors
@@ -200,13 +203,13 @@
 
       // Reset aria-invalid on all fields
       var inputs = rsvpForm.querySelectorAll('input');
-      inputs.forEach(function(input) {
+      inputs.forEach(function (input) {
         input.setAttribute('aria-invalid', 'false');
       });
 
       // Validate required fields
       var isValid = true;
-      
+
       var nameInput = rsvpForm.querySelector('#form-name');
       var guestsInput = rsvpForm.querySelector('#form-guests');
       var costumeInput = rsvpForm.querySelector('#form-costume');
@@ -230,7 +233,7 @@
           guestsInput.setAttribute('aria-invalid', 'true');
         } else {
           var guestNum = parseInt(guestsValue, 10);
-          if (isNaN(guestNum) || guestNum < 1) {
+          if (Number.isNaN(guestNum) || guestNum < 1) {
             isValid = false;
             errors.push('Please enter at least 1 guest.');
             guestsInput.setAttribute('aria-invalid', 'true');
@@ -241,9 +244,11 @@
       if (!isValid) {
         // Display errors in aria-live region
         if (errorContainer) {
-          errorContainer.innerHTML = errors.map(function(err) {
-            return '<p class="bs-form__error">' + escapeHtml(err) + '</p>';
-          }).join('');
+          errorContainer.innerHTML = errors
+            .map(function (err) {
+              return '<p class="bs-form__error">' + escapeHtml(err) + '</p>';
+            })
+            .join('');
         }
         return;
       }
@@ -252,15 +257,18 @@
       var formData = {
         name: nameInput ? nameInput.value.trim() : '',
         guests: guestsInput ? parseInt(guestsInput.value.trim(), 10) : 1,
-        costume: costumeInput ? costumeInput.value.trim() : ''
+        costume: costumeInput ? costumeInput.value.trim() : '',
       };
 
       // Save to localStorage
       saveRsvpEntry(formData);
 
       // Show success message
-      rsvpForm.innerHTML = '<div class="bs-form__success" role="status" aria-live="polite">' +
-        '<p>' + escapeHtml(successMessage) + '</p>' +
+      rsvpForm.innerHTML =
+        '<div class="bs-form__success" role="status" aria-live="polite">' +
+        '<p>' +
+        escapeHtml(successMessage) +
+        '</p>' +
         '</div>';
 
       // Update guest count
@@ -297,5 +305,4 @@
   } else {
     init();
   }
-
 })();

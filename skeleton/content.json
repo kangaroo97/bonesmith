@@ -136,24 +136,18 @@
     "tiers": [
       {
         "cta": "Download free",
+        "ctaHref": "#signup",
         "featured": false,
-        "features": [
-          "Full template",
-          "All components",
-          "MIT license"
-        ],
+        "features": ["Full template", "All components", "MIT license"],
         "name": "Skeleton",
         "period": "forever",
         "price": "$0"
       },
       {
         "cta": "Download free",
+        "ctaHref": "#signup",
         "featured": true,
-        "features": [
-          "Everything in Skeleton",
-          "Two example apps",
-          "Autotest suite"
-        ],
+        "features": ["Everything in Skeleton", "Two example apps", "Autotest suite"],
         "name": "Skeleton + Apps",
         "period": "forever",
         "price": "$0"

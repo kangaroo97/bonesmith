@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bonesmith Skeleton</title>
   <meta name="description" content="A zero-dependency static-site skeleton. Swap the JSON and the theme tokens, get a new site.">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="skeleton.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#0b5fa5">
   <script type="application/json" id="bs-content">
 {
   "cards": {
@@ -146,6 +149,7 @@
     "tiers": [
       {
         "cta": "Download free",
+        "ctaHref": "#signup",
         "featured": false,
         "features": [
           "Full template",
@@ -158,6 +162,7 @@
       },
       {
         "cta": "Download free",
+        "ctaHref": "#signup",
         "featured": true,
         "features": [
           "Everything in Skeleton",
@@ -204,7 +209,7 @@
   <!-- Header with navigation -->
   <header class="bs-header">
     <nav class="bs-nav" aria-label="Main navigation">
-      <a class="bs-nav__logo" href="#">Bonesmith</a>
+      <a class="bs-nav__logo" href="#main">Bonesmith</a>
       <button class="bs-nav__toggle" type="button" aria-expanded="false" aria-controls="bs-nav-menu">
         <span class="bs-nav__toggle-icon" aria-hidden="true"></span>
         <span class="visually-hidden">Toggle menu</span>
@@ -298,7 +303,7 @@
             <li>All components</li>
             <li>MIT license</li>
           </ul>
-          <a class="bs-pricing__cta" href="#">Download free</a>
+          <a class="bs-pricing__cta" href="#signup">Download free</a>
         </li>
         <li class="bs-pricing__tier bs-pricing__tier--featured">
           <h3 class="bs-pricing__name">Skeleton + Apps</h3>
@@ -309,7 +314,7 @@
             <li>Two example apps</li>
             <li>Autotest suite</li>
           </ul>
-          <a class="bs-pricing__cta" href="#">Download free</a>
+          <a class="bs-pricing__cta" href="#signup">Download free</a>
         </li>
       </ul>
     </section>

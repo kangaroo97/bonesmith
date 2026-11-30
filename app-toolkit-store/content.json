@@ -93,11 +93,7 @@
       {
         "cta": "Download free",
         "featured": false,
-        "features": [
-          "Cash Flow Tracker (lite)",
-          "Setup guide PDF",
-          "Email support"
-        ],
+        "features": ["Cash Flow Tracker (lite)", "Setup guide PDF", "Email support"],
         "name": "Free Sample",
         "period": "one-time",
         "price": "$0",
@@ -106,12 +102,7 @@
       {
         "cta": "Get the toolkit",
         "featured": true,
-        "features": [
-          "All three tools, full versions",
-          "Worked examples",
-          "Lifetime updates",
-          "Email support"
-        ],
+        "features": ["All three tools, full versions", "Worked examples", "Lifetime updates", "Email support"],
         "name": "Complete Toolkit",
         "period": "one-time",
         "price": "$24",
@@ -120,11 +111,7 @@
       {
         "cta": "Get toolkit + review",
         "featured": false,
-        "features": [
-          "Everything in Complete",
-          "One personal spreadsheet review",
-          "Priority support"
-        ],
+        "features": ["Everything in Complete", "One personal spreadsheet review", "Priority support"],
         "name": "Toolkit + Review",
         "period": "one-time",
         "price": "$59",

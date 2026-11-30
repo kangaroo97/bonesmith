@@ -4,13 +4,13 @@
 
 Bonesmith is a single-page static site template built from four core files:
 
-| File          | Purpose                                          |
-| ------------- | ------------------------------------------------ |
-| `index.html`  | Semantic HTML shell with embedded JSON fallback  |
-| `skeleton.css`| Component styles using only CSS custom properties|
-| `skeleton.js` | Component behavior (accordion, nav toggle, chart)|
-| `theme.css`   | CSS custom-property token definitions            |
-| `content.json`| All visible copy, structured by component        |
+| File           | Purpose                                           |
+| -------------- | ------------------------------------------------- |
+| `index.html`   | Semantic HTML shell with embedded JSON fallback   |
+| `skeleton.css` | Component styles using only CSS custom properties |
+| `skeleton.js`  | Component behavior (accordion, nav toggle, chart) |
+| `theme.css`    | CSS custom-property token definitions             |
+| `content.json` | All visible copy, structured by component         |
 
 **Key architectural decisions:**
 
@@ -89,28 +89,28 @@ function loadContent() {
   // 1. Parse embedded JSON (always works, even on file://)
   const embedded = document.getElementById('bs-content');
   let content = {};
-  
+
   try {
     content = JSON.parse(embedded.textContent);
   } catch (e) {
     console.error('Bonesmith: Failed to parse embedded JSON', e);
     return {};
   }
-  
+
   // 2. Try to fetch content.json over HTTP(S) only
   const protocol = window.location.protocol;
   if (protocol === 'http:' || protocol === 'https:') {
     fetch('./content.json')
-      .then(response => {
+      .then((response) => {
         if (!response.ok) throw new Error('Network response not ok');
         return response.json();
       })
-      .then(fetched => {
+      .then((fetched) => {
         // 3. Override embedded with fetched (supports live editing)
         window.__bonesmithContent = fetched;
         renderAll(fetched);
       })
-      .catch(err => {
+      .catch((err) => {
         // 4. On fetch failure, keep embedded content
         console.warn('Bonesmith: fetch failed, using embedded content', err);
         window.__bonesmithContent = content;
@@ -121,19 +121,19 @@ function loadContent() {
     window.__bonesmithContent = content;
     renderAll(content);
   }
-  
+
   return content;
 }
 ```
 
 ### Error Handling
 
-| Scenario                    | Behavior                                      |
-| --------------------------- | --------------------------------------------- |
-| Embedded JSON malformed     | Log error, return empty object, static HTML fallback text remains visible |
-| Fetch over HTTP fails       | Log warning, use embedded content            |
-| Fetch returns invalid JSON  | Log warning, use embedded content            |
-| localStorage unavailable    | Try/catch around all storage operations, fail silently |
+| Scenario                   | Behavior                                                                  |
+| -------------------------- | ------------------------------------------------------------------------- |
+| Embedded JSON malformed    | Log error, return empty object, static HTML fallback text remains visible |
+| Fetch over HTTP fails      | Log warning, use embedded content                                         |
+| Fetch returns invalid JSON | Log warning, use embedded content                                         |
+| localStorage unavailable   | Try/catch around all storage operations, fail silently                    |
 
 ### No-JS Fallback
 
@@ -323,11 +323,7 @@ Icons are inline SVGs defined in a hidden SVG sprite sheet. The `icon` field map
         "name": "Free",
         "price": "$0",
         "period": "forever",
-        "features": [
-          "1 site",
-          "Core components",
-          "Community support"
-        ],
+        "features": ["1 site", "Core components", "Community support"],
         "cta": {
           "text": "Start Free",
           "href": "#"
@@ -338,12 +334,7 @@ Icons are inline SVGs defined in a hidden SVG sprite sheet. The `icon` field map
         "price": "$49",
         "period": "one-time",
         "highlight": true,
-        "features": [
-          "Unlimited sites",
-          "All components",
-          "Priority support",
-          "Source files"
-        ],
+        "features": ["Unlimited sites", "All components", "Priority support", "Source files"],
         "cta": {
           "text": "Get Pro",
           "href": "#"
@@ -557,10 +548,7 @@ Icons are inline SVGs defined in a hidden SVG sprite sheet. The `icon` field map
 {
   "footer": {
     "copyright": "© 2024 Your Brand. MIT License.",
-    "links": [
-      { "text": "GitHub", "href": "https://github.com" },
-      { "text": "Twitter", "href": "https://twitter.com" }
-    ]
+    "links": [{ "text": "GitHub", "href": "https://github.com" }, { "text": "Twitter", "href": "https://twitter.com" }]
   }
 }
 ```
@@ -651,15 +639,15 @@ All visual styling flows through CSS custom properties defined in `theme.css`. C
 
 The autotest script validates contrast ratios:
 
-| Token Pair                          | Required Ratio |
-| ----------------------------------- | -------------- |
-| `--color-text` on `--color-bg`      | ≥ 4.5:1        |
-| `--color-text` on `--color-surface` | ≥ 4.5:1        |
-| `--color-muted` on `--color-bg`     | ≥ 4.5:1        |
-| `--color-muted` on `--color-surface`| ≥ 4.5:1        |
-| `--color-accent-ink` on `--color-accent` | ≥ 4.5:1   |
-| `--color-accent` on `--color-bg`    | ≥ 3:1          |
-| `--color-focus` on `--color-bg`     | ≥ 3:1          |
+| Token Pair                               | Required Ratio |
+| ---------------------------------------- | -------------- |
+| `--color-text` on `--color-bg`           | ≥ 4.5:1        |
+| `--color-text` on `--color-surface`      | ≥ 4.5:1        |
+| `--color-muted` on `--color-bg`          | ≥ 4.5:1        |
+| `--color-muted` on `--color-surface`     | ≥ 4.5:1        |
+| `--color-accent-ink` on `--color-accent` | ≥ 4.5:1        |
+| `--color-accent` on `--color-bg`         | ≥ 3:1          |
+| `--color-focus` on `--color-bg`          | ≥ 3:1          |
 
 ---
 
@@ -674,6 +662,7 @@ bonesmith:<app>:<feature>
 ```
 
 Examples:
+
 - `bonesmith:haunted-house:rsvp`
 - `bonesmith:haunted-house:votes`
 - `bonesmith:toolkit-store:downloads`
@@ -710,9 +699,9 @@ function safeStorageSet(key, value) {
 // Key: bonesmith:haunted-house:rsvp
 {
   entries: [
-    { email: "a@example.com", name: "Alice", guests: 2, timestamp: 1698764400000 },
-    { email: "b@example.com", name: "Bob", guests: 1, timestamp: 1698764500000 }
-  ]
+    { email: 'a@example.com', name: 'Alice', guests: 2, timestamp: 1698764400000 },
+    { email: 'b@example.com', name: 'Bob', guests: 1, timestamp: 1698764500000 },
+  ];
 }
 ```
 
@@ -952,7 +941,7 @@ function checkHtmlStructure(filepath, content) {
   if (h1Count !== 1) {
     fail(filepath, 'single-h1', `Found ${h1Count} <h1> elements, expected 1`);
   }
-  
+
   // Check for landmarks
   if (!content.includes('<header')) fail(filepath, 'landmark-header', 'Missing <header>');
   if (!content.includes('<main')) fail(filepath, 'landmark-main', 'Missing <main>');
@@ -960,7 +949,7 @@ function checkHtmlStructure(filepath, content) {
   if (!content.includes('aria-label') && !content.includes('aria-labelledby')) {
     fail(filepath, 'nav-label', 'Nav missing accessible label');
   }
-  
+
   // Check lang attribute
   if (!/<html[^>]*lang=/.test(content)) {
     fail(filepath, 'html-lang', 'Missing lang attribute on <html>');
@@ -968,12 +957,8 @@ function checkHtmlStructure(filepath, content) {
 }
 
 function checkNoExternalUrls(filepath, content) {
-  const externalPatterns = [
-    /https?:\/\//gi,
-    /url\s*\(\s*['"]?\/\//gi,
-    /@import\s+url\s*\(\s*['"]?\/\//gi
-  ];
-  
+  const externalPatterns = [/https?:\/\//gi, /url\s*\(\s*['"]?\/\//gi, /@import\s+url\s*\(\s*['"]?\/\//gi];
+
   for (const pattern of externalPatterns) {
     const matches = content.match(pattern);
     if (matches) {
@@ -991,7 +976,7 @@ function checkContentJson(filepath, content) {
     fail(filepath, 'json-valid', 'Invalid JSON syntax');
     return;
   }
-  
+
   const requiredKeys = ['nav', 'hero', 'cards', 'pricing', 'faq', 'form', 'chart', 'footer'];
   for (const key of requiredKeys) {
     if (!(key in data)) {
@@ -1002,16 +987,22 @@ function checkContentJson(filepath, content) {
 
 function checkThemeTokens(filepath, content) {
   const requiredTokens = [
-    '--color-bg', '--color-surface', '--color-text', '--color-muted',
-    '--color-accent', '--color-accent-ink', '--color-border', '--color-focus'
+    '--color-bg',
+    '--color-surface',
+    '--color-text',
+    '--color-muted',
+    '--color-accent',
+    '--color-accent-ink',
+    '--color-border',
+    '--color-focus',
   ];
-  
+
   for (const token of requiredTokens) {
     if (!content.includes(token)) {
       fail(filepath, 'theme-tokens', `Missing required token: ${token}`);
     }
   }
-  
+
   // Contrast checking would go here (requires color parsing)
 }
 
@@ -1054,7 +1045,7 @@ if (failures > 0) {
 
 ```javascript
 function relativeLuminance(r, g, b) {
-  const [rs, gs, bs] = [r, g, b].map(c => {
+  const [rs, gs, bs] = [r, g, b].map((c) => {
     c = c / 255;
     return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
   });
@@ -1069,11 +1060,13 @@ function contrastRatio(l1, l2) {
 
 function hexToRgb(hex) {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  return result ? {
-    r: parseInt(result[1], 16),
-    g: parseInt(result[2], 16),
-    b: parseInt(result[3], 16)
-  } : null;
+  return result
+    ? {
+        r: parseInt(result[1], 16),
+        g: parseInt(result[2], 16),
+        b: parseInt(result[3], 16),
+      }
+    : null;
 }
 ```
 

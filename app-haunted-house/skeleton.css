@@ -2,6 +2,29 @@
    No hard-coded colors, spacing, or fonts. All values come from theme.css tokens. */
 
 /* ============================================================================
+   BASE
+   ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* ============================================================================
    UTILITIES
    ============================================================================ */
 
@@ -177,7 +200,9 @@
   font-size: 1rem;
   text-decoration: none;
   border-radius: var(--radius);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .bs-nav__link:hover,
@@ -254,7 +279,9 @@
   font-weight: 600;
   text-decoration: none;
   border-radius: var(--radius);
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
 }
 
 .bs-hero__cta:hover {
@@ -774,6 +801,20 @@ section {
 
   .bs-pricing__grid {
     grid-template-columns: 1fr;
+  }
+
+  /* With JavaScript available, the mobile menu starts collapsed. The .js
+     class is set by an inline script in <head> before first paint, so the
+     menu is hidden from the start and skeleton.js initialising the toggle
+     causes no layout shift. Without JavaScript the menu stays visible
+     (progressive enhancement). The open state is data-open="true", set by
+     the toggle handler in skeleton.js. */
+  .js .bs-nav__menu {
+    display: none;
+  }
+
+  .js .bs-nav__menu[data-open="true"] {
+    display: flex;
   }
 }
 

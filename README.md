@@ -26,10 +26,10 @@ editing `content.json`. The component CSS/JS never changes.
 
 ## Two apps from one skeleton
 
-| App | Folder | What it is |
-| --- | ------ | ---------- |
+| App                 | Folder               | What it is                                                                       |
+| ------------------- | -------------------- | -------------------------------------------------------------------------------- |
 | Haunted House Party | `app-haunted-house/` | Halloween event site: schedule, RSVP form, costume-contest voting (localStorage) |
-| Toolkit Store | `app-toolkit-store/` | Digital-product landing page: pricing tiers, FAQ, free-sample section |
+| Toolkit Store       | `app-toolkit-store/` | Digital-product landing page: pricing tiers, FAQ, free-sample section            |
 
 Both apps share the skeleton's `skeleton.css` and `skeleton.js` verbatim.
 They differ only in `content.json`, `theme.css`, and a small `app.js`.

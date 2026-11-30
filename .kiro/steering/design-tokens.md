@@ -1,4 +1,5 @@
 ---
+
 inclusion: fileMatch
 fileMatchPattern: ["**/*.css", "**/*.html"]
 ---
@@ -10,16 +11,16 @@ never hard-code colors, spacing, or fonts.
 
 ## Required color tokens
 
-| Token               | Role                                  |
-| ------------------- | ------------------------------------- |
-| `--color-bg`        | Page background                       |
-| `--color-surface`   | Card / panel background               |
-| `--color-text`      | Primary text                          |
-| `--color-muted`     | Secondary text                        |
-| `--color-accent`    | Primary action / highlight            |
-| `--color-accent-ink`| Text placed on `--color-accent`       |
-| `--color-border`    | Hairlines and dividers                |
-| `--color-focus`     | Focus ring (must be visible on bg)    |
+| Token                | Role                               |
+| -------------------- | ---------------------------------- |
+| `--color-bg`         | Page background                    |
+| `--color-surface`    | Card / panel background            |
+| `--color-text`       | Primary text                       |
+| `--color-muted`      | Secondary text                     |
+| `--color-accent`     | Primary action / highlight         |
+| `--color-accent-ink` | Text placed on `--color-accent`    |
+| `--color-border`     | Hairlines and dividers             |
+| `--color-focus`      | Focus ring (must be visible on bg) |
 
 ## Contrast rules (enforced by tests)
 

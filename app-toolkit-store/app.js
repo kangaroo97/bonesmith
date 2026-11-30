@@ -8,7 +8,7 @@
  * - All storage access guarded with try/catch
  */
 
-(function() {
+(function () {
   'use strict';
 
   // Storage key for download tracking
@@ -26,7 +26,7 @@
         return fallback;
       }
       return JSON.parse(stored);
-    } catch (e) {
+    } catch {
       // localStorage unavailable or JSON malformed
       return fallback;
     }
@@ -36,7 +36,7 @@
     try {
       localStorage.setItem(key, JSON.stringify(value));
       return true;
-    } catch (e) {
+    } catch {
       // localStorage unavailable or quota exceeded
       return false;
     }
@@ -81,7 +81,7 @@
       'Week 5,1700,550,450,1800,Steady progress',
       'Week 6,1800,400,600,1600,Equipment purchase',
       'Week 7,1600,650,350,1900,Project milestone',
-      'Week 8,1900,500,400,2000,Target reached'
+      'Week 8,1900,500,400,2000,Target reached',
     ];
     return rows.join('\n');
   }
@@ -90,20 +90,20 @@
     var csvContent = generateSampleCsv();
     var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     var url = URL.createObjectURL(blob);
-    
+
     // Create temporary download link
     var link = document.createElement('a');
     link.href = url;
     link.download = 'toolkit-store-sample-cash-flow.csv';
-    
+
     // Trigger download
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    
+
     // Clean up object URL
     URL.revokeObjectURL(url);
-    
+
     // Update counter
     var newCount = incrementDownloadCount();
     var countEl = document.getElementById('download-count');
@@ -123,7 +123,7 @@
     }
 
     var href = target.getAttribute('href');
-    
+
     // Free tier: scroll to sample section
     if (href === '#sample') {
       event.preventDefault();
@@ -133,7 +133,7 @@
         // Focus the download button for keyboard users
         var downloadBtn = sampleSection.querySelector('.bs-sample__cta');
         if (downloadBtn) {
-          setTimeout(function() {
+          setTimeout(function () {
             downloadBtn.focus();
           }, 500);
         }
@@ -147,7 +147,10 @@
       var announcer = document.getElementById('checkout-announcer');
       if (announcer) {
         var tierName = target.closest('.bs-pricing__tier').querySelector('.bs-pricing__name').textContent;
-        announcer.textContent = 'Demo checkout: "' + tierName + '" would open a payment page. This is a demonstration — no actual purchase will be made.';
+        announcer.textContent =
+          'Demo checkout: "' +
+          tierName +
+          '" would open a payment page. This is a demonstration — no actual purchase will be made.';
       }
       return;
     }
@@ -190,5 +193,4 @@
   } else {
     init();
   }
-
 })();

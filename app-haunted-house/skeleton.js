@@ -9,7 +9,7 @@
  * - localStorage persistence with graceful fallback
  */
 
-(function() {
+(function () {
   'use strict';
 
   // Storage namespace for this app
@@ -27,7 +27,7 @@
         return fallback;
       }
       return JSON.parse(stored);
-    } catch (e) {
+    } catch {
       // localStorage unavailable or JSON malformed
       return fallback;
     }
@@ -37,7 +37,7 @@
     try {
       localStorage.setItem(key, JSON.stringify(value));
       return true;
-    } catch (e) {
+    } catch {
       // localStorage unavailable or quota exceeded
       return false;
     }
@@ -65,18 +65,18 @@
     var protocol = window.location.protocol;
     if (protocol === 'http:' || protocol === 'https:') {
       fetch('./content.json')
-        .then(function(response) {
+        .then(function (response) {
           if (!response.ok) {
             throw new Error('Network response not ok');
           }
           return response.json();
         })
-        .then(function(fetched) {
+        .then(function (fetched) {
           // 3. Override embedded with fetched (supports live editing)
           window.__bonesmithContent = fetched;
           renderAll(fetched);
         })
-        .catch(function(err) {
+        .catch(function (err) {
           // 4. On fetch failure, keep embedded content
           console.warn('Bonesmith: fetch failed, using embedded content', err);
           window.__bonesmithContent = content;
@@ -110,9 +110,13 @@
     // Render menu links
     var menu = nav.querySelector('.bs-nav__menu');
     if (menu && data.links && Array.isArray(data.links)) {
-      menu.innerHTML = data.links.map(function(link) {
-        return '<li><a class="bs-nav__link" href="' + escapeHtml(link.href) + '">' + escapeHtml(link.label) + '</a></li>';
-      }).join('');
+      menu.innerHTML = data.links
+        .map(function (link) {
+          return (
+            '<li><a class="bs-nav__link" href="' + escapeHtml(link.href) + '">' + escapeHtml(link.label) + '</a></li>'
+          );
+        })
+        .join('');
     }
   }
 
@@ -159,17 +163,28 @@
     // Render card items
     var grid = cards.querySelector('.bs-cards__grid');
     if (grid && data.items && Array.isArray(data.items)) {
-      grid.innerHTML = data.items.map(function(item) {
-        var iconSvg = '';
-        if (item.icon) {
-          iconSvg = '<svg class="bs-card__icon" aria-hidden="true"><use href="#icon-' + escapeHtml(item.icon) + '"></use></svg>';
-        }
-        return '<li class="bs-card">' +
-          iconSvg +
-          '<h3 class="bs-card__title">' + escapeHtml(item.title) + '</h3>' +
-          '<p class="bs-card__text">' + escapeHtml(item.text) + '</p>' +
-          '</li>';
-      }).join('');
+      grid.innerHTML = data.items
+        .map(function (item) {
+          var iconSvg = '';
+          if (item.icon) {
+            iconSvg =
+              '<svg class="bs-card__icon" aria-hidden="true"><use href="#icon-' +
+              escapeHtml(item.icon) +
+              '"></use></svg>';
+          }
+          return (
+            '<li class="bs-card">' +
+            iconSvg +
+            '<h3 class="bs-card__title">' +
+            escapeHtml(item.title) +
+            '</h3>' +
+            '<p class="bs-card__text">' +
+            escapeHtml(item.text) +
+            '</p>' +
+            '</li>'
+          );
+        })
+        .join('');
     }
   }
 
@@ -195,7 +210,7 @@
 
       // Calculate max value for scaling
       var maxVal = 0;
-      data.bars.forEach(function(bar) {
+      data.bars.forEach(function (bar) {
         if (bar.value > maxVal) maxVal = bar.value;
       });
 
@@ -207,18 +222,51 @@
       var unit = data.unit || '';
 
       // Generate SVG bars
-      var svgContent = '<svg width="' + chartWidth + '" height="' + chartHeight + '" aria-hidden="true">';
-      
-      data.bars.forEach(function(bar, index) {
+      var svgContent =
+        '<svg viewBox="0 0 ' +
+        chartWidth +
+        ' ' +
+        chartHeight +
+        '" width="' +
+        chartWidth +
+        '" height="' +
+        chartHeight +
+        '" aria-hidden="true">';
+
+      data.bars.forEach(function (bar, index) {
         var barHeight = Math.max(1, (bar.value / maxVal) * (chartHeight - 40));
         var x = barPadding + index * (barWidth + barPadding);
         var y = chartHeight - barHeight - 20;
-        
-        svgContent += '<rect x="' + x + '" y="' + y + '" width="' + barWidth + '" height="' + barHeight + '" fill="var(--color-accent)" rx="4"></rect>';
-        svgContent += '<text x="' + (x + barWidth / 2) + '" y="' + (chartHeight - 5) + '" text-anchor="middle" fill="var(--color-text)" font-size="10">' + escapeHtml(bar.label) + '</text>';
-        svgContent += '<text x="' + (x + barWidth / 2) + '" y="' + (y - 5) + '" text-anchor="middle" fill="var(--color-muted)" font-size="10">' + bar.value + unit + '</text>';
+
+        svgContent +=
+          '<rect x="' +
+          x +
+          '" y="' +
+          y +
+          '" width="' +
+          barWidth +
+          '" height="' +
+          barHeight +
+          '" fill="var(--color-accent)" rx="4"></rect>';
+        svgContent +=
+          '<text x="' +
+          (x + barWidth / 2) +
+          '" y="' +
+          (chartHeight - 5) +
+          '" text-anchor="middle" fill="var(--color-text)" font-size="10">' +
+          escapeHtml(bar.label) +
+          '</text>';
+        svgContent +=
+          '<text x="' +
+          (x + barWidth / 2) +
+          '" y="' +
+          (y - 5) +
+          '" text-anchor="middle" fill="var(--color-muted)" font-size="10">' +
+          bar.value +
+          unit +
+          '</text>';
       });
-      
+
       svgContent += '</svg>';
       container.innerHTML = svgContent;
     }
@@ -233,9 +281,11 @@
 
       var tbody = table.querySelector('tbody');
       if (tbody) {
-        tbody.innerHTML = data.bars.map(function(bar) {
-          return '<tr><td>' + escapeHtml(bar.label) + '</td><td>' + bar.value + '</td></tr>';
-        }).join('');
+        tbody.innerHTML = data.bars
+          .map(function (bar) {
+            return '<tr><td>' + escapeHtml(bar.label) + '</td><td>' + bar.value + '</td></tr>';
+          })
+          .join('');
       }
     }
   }
@@ -255,24 +305,43 @@
     // Render pricing tiers
     var grid = pricing.querySelector('.bs-pricing__grid');
     if (grid && data.tiers && Array.isArray(data.tiers)) {
-      grid.innerHTML = data.tiers.map(function(tier) {
-        var featuredClass = tier.featured ? ' bs-pricing__tier--featured' : '';
-        var featuresHtml = '';
-        if (tier.features && Array.isArray(tier.features)) {
-          featuresHtml = '<ul class="bs-pricing__features" role="list">' +
-            tier.features.map(function(f) {
-              return '<li>' + escapeHtml(f) + '</li>';
-            }).join('') +
-            '</ul>';
-        }
-        return '<li class="bs-pricing__tier' + featuredClass + '">' +
-          '<h3 class="bs-pricing__name">' + escapeHtml(tier.name) + '</h3>' +
-          '<p class="bs-pricing__price">' + escapeHtml(tier.price) + '</p>' +
-          '<p class="bs-pricing__period">' + escapeHtml(tier.period) + '</p>' +
-          featuresHtml +
-          '<a class="bs-pricing__cta" href="' + escapeHtml(tier.ctaHref || '#') + '">' + escapeHtml(tier.cta) + '</a>' +
-          '</li>';
-      }).join('');
+      grid.innerHTML = data.tiers
+        .map(function (tier) {
+          var featuredClass = tier.featured ? ' bs-pricing__tier--featured' : '';
+          var featuresHtml = '';
+          if (tier.features && Array.isArray(tier.features)) {
+            featuresHtml =
+              '<ul class="bs-pricing__features" role="list">' +
+              tier.features
+                .map(function (f) {
+                  return '<li>' + escapeHtml(f) + '</li>';
+                })
+                .join('') +
+              '</ul>';
+          }
+          return (
+            '<li class="bs-pricing__tier' +
+            featuredClass +
+            '">' +
+            '<h3 class="bs-pricing__name">' +
+            escapeHtml(tier.name) +
+            '</h3>' +
+            '<p class="bs-pricing__price">' +
+            escapeHtml(tier.price) +
+            '</p>' +
+            '<p class="bs-pricing__period">' +
+            escapeHtml(tier.period) +
+            '</p>' +
+            featuresHtml +
+            '<a class="bs-pricing__cta" href="' +
+            escapeHtml(tier.ctaHref || '#') +
+            '">' +
+            escapeHtml(tier.cta) +
+            '</a>' +
+            '</li>'
+          );
+        })
+        .join('');
     }
   }
 
@@ -291,20 +360,32 @@
     // Render FAQ items
     var list = faq.querySelector('.bs-faq__list');
     if (list && data.items && Array.isArray(data.items)) {
-      list.innerHTML = data.items.map(function(item, index) {
-        var triggerId = 'faq-trigger-' + (index + 1);
-        var answerId = 'faq-answer-' + (index + 1);
-        return '<div class="bs-faq__item">' +
-          '<dt>' +
-          '<button class="bs-faq__trigger" type="button" aria-expanded="false" aria-controls="' + answerId + '" id="' + triggerId + '">' +
-          escapeHtml(item.q) +
-          '</button>' +
-          '</dt>' +
-          '<dd class="bs-faq__panel" id="' + answerId + '" role="region" aria-labelledby="' + triggerId + '" hidden>' +
-          escapeHtml(item.a) +
-          '</dd>' +
-          '</div>';
-      }).join('');
+      list.innerHTML = data.items
+        .map(function (item, index) {
+          var triggerId = 'faq-trigger-' + (index + 1);
+          var answerId = 'faq-answer-' + (index + 1);
+          return (
+            '<div class="bs-faq__item">' +
+            '<dt>' +
+            '<button class="bs-faq__trigger" type="button" aria-expanded="false" aria-controls="' +
+            answerId +
+            '" id="' +
+            triggerId +
+            '">' +
+            escapeHtml(item.q) +
+            '</button>' +
+            '</dt>' +
+            '<dd class="bs-faq__panel" id="' +
+            answerId +
+            '" role="region" aria-labelledby="' +
+            triggerId +
+            '" hidden>' +
+            escapeHtml(item.a) +
+            '</dd>' +
+            '</div>'
+          );
+        })
+        .join('');
     }
 
     // Re-attach event listeners after re-render
@@ -327,26 +408,54 @@
     var form = formSection.querySelector('.bs-form__form');
     if (form && data.fields && Array.isArray(data.fields)) {
       var submitText = data.submit || 'Submit';
-      var fieldsHtml = data.fields.map(function(field, index) {
-        var requiredAttr = field.required ? ' required' : '';
-        var requiredLabel = field.required ? ' (required)' : '';
-        var inputHtml;
+      var fieldsHtml = data.fields
+        .map(function (field) {
+          var requiredAttr = field.required ? ' required' : '';
+          var requiredLabel = field.required ? ' (required)' : '';
+          var inputHtml;
 
-        if (field.type === 'textarea') {
-          inputHtml = '<textarea id="form-' + field.name + '" name="' + escapeHtml(field.name) + '"' + requiredAttr + ' aria-invalid="false"></textarea>';
-        } else {
-          inputHtml = '<input type="' + escapeHtml(field.type) + '" id="form-' + field.name + '" name="' + escapeHtml(field.name) + '"' + requiredAttr + ' aria-invalid="false">';
-        }
+          if (field.type === 'textarea') {
+            inputHtml =
+              '<textarea id="form-' +
+              field.name +
+              '" name="' +
+              escapeHtml(field.name) +
+              '"' +
+              requiredAttr +
+              ' aria-invalid="false"></textarea>';
+          } else {
+            inputHtml =
+              '<input type="' +
+              escapeHtml(field.type) +
+              '" id="form-' +
+              field.name +
+              '" name="' +
+              escapeHtml(field.name) +
+              '"' +
+              requiredAttr +
+              ' aria-invalid="false">';
+          }
 
-        return '<div class="bs-form__field">' +
-          '<label for="form-' + field.name + '">' + escapeHtml(field.label) + requiredLabel + '</label>' +
-          inputHtml +
-          '</div>';
-      }).join('');
+          return (
+            '<div class="bs-form__field">' +
+            '<label for="form-' +
+            field.name +
+            '">' +
+            escapeHtml(field.label) +
+            requiredLabel +
+            '</label>' +
+            inputHtml +
+            '</div>'
+          );
+        })
+        .join('');
 
-      form.innerHTML = fieldsHtml +
+      form.innerHTML =
+        fieldsHtml +
         '<div class="bs-form__errors" aria-live="polite" aria-atomic="true"></div>' +
-        '<button class="bs-form__submit" type="submit">' + escapeHtml(submitText) + '</button>';
+        '<button class="bs-form__submit" type="submit">' +
+        escapeHtml(submitText) +
+        '</button>';
     }
 
     // Store success message for later use
@@ -370,9 +479,11 @@
     // Render footer links
     var links = footer.querySelector('.bs-footer__links');
     if (links && data.links && Array.isArray(data.links)) {
-      links.innerHTML = data.links.map(function(link) {
-        return '<li><a href="' + escapeHtml(link.href) + '">' + escapeHtml(link.label) + '</a></li>';
-      }).join('');
+      links.innerHTML = data.links
+        .map(function (link) {
+          return '<li><a href="' + escapeHtml(link.href) + '">' + escapeHtml(link.label) + '</a></li>';
+        })
+        .join('');
     }
   }
 
@@ -405,19 +516,19 @@
   function initFaqAccordion() {
     var triggers = document.querySelectorAll('.bs-faq__trigger');
 
-    triggers.forEach(function(trigger) {
+    triggers.forEach(function (trigger) {
       // Remove any existing listener by cloning (simple approach)
       var newTrigger = trigger.cloneNode(true);
       trigger.parentNode.replaceChild(newTrigger, trigger);
 
       // Add fresh listener
-      newTrigger.addEventListener('click', function(e) {
+      newTrigger.addEventListener('click', function (e) {
         e.preventDefault();
         toggleFaqItem(this);
       });
 
       // Keyboard support (Enter and Space)
-      newTrigger.addEventListener('keydown', function(e) {
+      newTrigger.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           toggleFaqItem(this);
@@ -446,17 +557,35 @@
 
     if (!toggle || !menu) return;
 
-    toggle.addEventListener('click', function() {
+    // The menu ships visible so navigation works without JavaScript.
+    // With JavaScript, the .js class (set in <head> before first paint)
+    // keeps it collapsed on small screens until toggled open here; the
+    // desktop stylesheet always shows the menu.
+    var mobileQuery = window.matchMedia('(max-width: 39.9375rem)');
+    function syncMenuForViewport() {
+      toggle.setAttribute('aria-expanded', 'false');
+      menu.removeAttribute('data-open');
+    }
+    syncMenuForViewport();
+    if (typeof mobileQuery.addEventListener === 'function') {
+      mobileQuery.addEventListener('change', syncMenuForViewport);
+    }
+
+    toggle.addEventListener('click', function () {
       var isExpanded = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!isExpanded));
-      menu.hidden = isExpanded;
+      if (isExpanded) {
+        menu.removeAttribute('data-open');
+      } else {
+        menu.setAttribute('data-open', 'true');
+      }
     });
 
-    // Close menu on Escape
-    menu.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
+    // Close menu on Escape, wherever focus is
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         toggle.setAttribute('aria-expanded', 'false');
-        menu.hidden = true;
+        menu.removeAttribute('data-open');
         toggle.focus();
       }
     });
@@ -470,7 +599,7 @@
     var form = document.querySelector('.bs-form__form');
     if (!form) return;
 
-    form.addEventListener('submit', function(e) {
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
 
       var errors = [];
@@ -485,13 +614,13 @@
 
       // Reset aria-invalid on all fields
       var inputs = form.querySelectorAll('input, textarea');
-      inputs.forEach(function(input) {
+      inputs.forEach(function (input) {
         input.setAttribute('aria-invalid', 'false');
       });
 
       // Validate required fields
       var isValid = true;
-      inputs.forEach(function(input) {
+      inputs.forEach(function (input) {
         if (input.hasAttribute('required')) {
           var value = input.value.trim();
           if (!value) {
@@ -511,16 +640,18 @@
       if (!isValid) {
         // Display errors in aria-live region
         if (errorContainer) {
-          errorContainer.innerHTML = errors.map(function(err) {
-            return '<p class="bs-form__error">' + escapeHtml(err) + '</p>';
-          }).join('');
+          errorContainer.innerHTML = errors
+            .map(function (err) {
+              return '<p class="bs-form__error">' + escapeHtml(err) + '</p>';
+            })
+            .join('');
         }
         return;
       }
 
       // Collect form data
       var formData = {};
-      inputs.forEach(function(input) {
+      inputs.forEach(function (input) {
         formData[input.name] = input.value.trim();
       });
       formData.timestamp = Date.now();
@@ -534,8 +665,11 @@
       storageSet(STORAGE_KEY, existing);
 
       // Show success message
-      form.innerHTML = '<div class="bs-form__success" role="status" aria-live="polite">' +
-        '<p>' + escapeHtml(successMessage) + '</p>' +
+      form.innerHTML =
+        '<div class="bs-form__success" role="status" aria-live="polite">' +
+        '<p>' +
+        escapeHtml(successMessage) +
+        '</p>' +
         '</div>';
     });
   }
@@ -586,8 +720,7 @@
     renderAll: renderAll,
     storage: {
       get: storageGet,
-      set: storageSet
-    }
+      set: storageSet,
+    },
   };
-
 })();

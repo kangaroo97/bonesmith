@@ -1,0 +1,66 @@
+{
+  // Bonesmith project style. The skeleton ships as plain files with no build
+  // step, so the JavaScript is deliberately ES5-style (function expressions,
+  // string concatenation, var) for maximum browser compatibility. Rules that
+  // would force modern syntax are off by design; correctness and a11y rules
+  // stay on. See .kiro/steering/tech.md.
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "all"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "complexity": {
+        // Deliberate ES5 style for no-build browser compatibility.
+        "useArrowFunction": "off",
+        "noArguments": "off",
+        // !important is used only inside the prefers-reduced-motion block,
+        // the standard pattern for disabling animation for those users.
+        "noImportantStyles": "off",
+        "useOptionalChain": "warn"
+      },
+      "style": {
+        // String concatenation matches the ES5 style above.
+        "useTemplate": "off",
+        "noDescendingSpecificity": "warn",
+        "useExponentiationOperator": "warn"
+      },
+      "correctness": {
+        // Function declarations inside the IIFE scope are deliberate:
+        // they hoist, which the render/init ordering relies on.
+        "noInnerDeclarations": "off"
+      },
+      "suspicious": {
+        // 'use strict' inside a classic-script IIFE is meaningful.
+        "noRedundantUseStrict": "off"
+      },
+      "a11y": {
+        // role="list" on <ul> is a deliberate workaround: list-style:none
+        // drops list semantics in Safari/VoiceOver without it.
+        "noRedundantRoles": "off",
+        // <dd role="region"> follows the APG accordion pattern.
+        "useSemanticElements": "off",
+        // Every SVG in the project is decorative (aria-hidden icons and a
+        // display:none symbol sprite). The one informational graphic, the
+        // bar chart, is labelled on its container and has a data-table
+        // alternative, so per-SVG <title> elements would be noise.
+        "noSvgWithoutTitle": "off"
+      }
+    }
+  },
+  "assist": {
+    "enabled": true
+  }
+}

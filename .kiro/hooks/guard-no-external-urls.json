@@ -1,1 +1,16 @@
-{"hooks":[{"action":{"command":"node -e \"const fs=require('fs');const p=JSON.parse(fs.readFileSync(0,'utf8'));const f=p.file||p.path||'';if(f&&fs.existsSync(f)){const s=fs.readFileSync(f,'utf8');if(/https?:\\/\\//.test(s)){console.error('EXTERNAL URL FOUND in '+f);process.exit(1)}}\"","type":"command"},"description":"Bonesmith pages must never reference external origins (no CDN, web fonts, remote images, analytics). This hook fails loudly if an http:// or https:// URL appears in any HTML, CSS, or JS file after a save.","matcher":"\\.(html|css|js)$","name":"Block external URLs in pages","timeout":30,"trigger":"PostFileSave"}],"version":"v1"}
+{
+  "hooks": [
+    {
+      "action": {
+        "command": "node -e \"const fs=require('fs');const p=JSON.parse(fs.readFileSync(0,'utf8'));const f=p.file||p.path||'';if(f&&fs.existsSync(f)){const s=fs.readFileSync(f,'utf8');if(/https?:\\/\\//.test(s)){console.error('EXTERNAL URL FOUND in '+f);process.exit(1)}}\"",
+        "type": "command"
+      },
+      "description": "Bonesmith pages must never reference external origins (no CDN, web fonts, remote images, analytics). This hook fails loudly if an http:// or https:// URL appears in any HTML, CSS, or JS file after a save.",
+      "matcher": "\\.(html|css|js)$",
+      "name": "Block external URLs in pages",
+      "timeout": 30,
+      "trigger": "PostFileSave"
+    }
+  ],
+  "version": "v1"
+}
