@@ -100,7 +100,7 @@ authorship, only fixed and formatted.
   measured with PerformanceObserver), chart SVG missing `viewBox`
   (tiny/clipped), button/input overflow (global `border-box`), favicon
   404 console error.
-- **Audits after fixes:** autotest 26/26 throughout; axe-core 0 violations
+- **Audits after fixes:** autotest green throughout (26/26 at first, 34/34 after the test-suite strengthening below); axe-core 0 violations
   on all 3 pages x desktop+mobile; Lighthouse 100/100/100/100 on 5 of 6
   runs (haunted-house mobile performance 99).
 - **Chart claims corrected to measured page weights** (Playwright transfer
@@ -120,7 +120,7 @@ authorship, only fixed and formatted.
   deliberate ES5 style; 0 errors.
 - **Root landing page** added so the GitHub Pages root URL links all
   three sites.
-- Line counts after this pass: `skeleton.css` 833, `skeleton.js` 765,
+- Line counts after this pass: `skeleton.css` 833, `skeleton.js` 768,
   `design.md` 1,088 (Biome markdown formatting), `requirements.md` 130.
 
 ## Phase 4 (planned, when credits land ~Dec 2-3): genuine Kiro depth pass
@@ -130,3 +130,15 @@ Prepared prompts (see `KIRO-CREDIT-PASS.md` in the workspace): a
 additions (safeHref + chart-guard checks), a Kiro visual-tuning session,
 and a Kiro review of the Phase 3 diff. Each session logged here with
 prompt counts, same as Phase 2.
+
+- **Cold-review round (2026-11-30):** an independent reviewer checked
+  every Devpost draft claim against the build and found real defects:
+  FAQ keyboard handling, chart `var()` presentation attributes, a
+  double RSVP submit handler, vote inflation on repeat submits, dead
+  `contest`/`sample` JSON keys, and app folders that were not
+  self-contained. All fixed and interaction-tested (FAQ Enter/Space,
+  vote idempotency, single RSVP write, JSON-driven contest/sample
+  rendering). The autotest grew to 34 checks (a11y structure, verbatim
+  byte-compare, hardening guards) with negative tests proving the new
+  checks fail when they should. Draft claims corrected to match the
+  build exactly (line counts, network-call scope, authorship).
