@@ -32,15 +32,15 @@
       },
       {
         "label": "Bonesmith skeleton",
-        "value": 58
+        "value": 60
       },
       {
         "label": "Bonesmith app",
-        "value": 73
+        "value": 74
       }
     ],
     "heading": "Page weight comparison",
-    "summary": "Bar chart: a typical framework site weighs about 480 KB (shown for scale), the Bonesmith skeleton page 58 KB, and a Bonesmith app page 73 KB, measured as total uncompressed transfer.",
+    "summary": "Bar chart: a typical framework site weighs about 480 KB (shown for scale), the Bonesmith skeleton page 60 KB, and a Bonesmith app page 74 KB, measured as total uncompressed transfer.",
     "unit": "KB"
   },
   "faq": {
