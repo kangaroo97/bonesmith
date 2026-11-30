@@ -27,20 +27,20 @@
   "chart": {
     "bars": [
       {
-        "label": "Typical framework site",
+        "label": "Typical framework site (for scale)",
         "value": 480
       },
       {
         "label": "Bonesmith skeleton",
-        "value": 38
+        "value": 58
       },
       {
         "label": "Bonesmith app",
-        "value": 44
+        "value": 73
       }
     ],
     "heading": "Page weight comparison",
-    "summary": "Bar chart: a typical framework site weighs about 480 KB, the Bonesmith skeleton 38 KB, and a Bonesmith app 44 KB.",
+    "summary": "Bar chart: a typical framework site weighs about 480 KB (shown for scale), the Bonesmith skeleton page 58 KB, and a Bonesmith app page 73 KB, measured as total uncompressed transfer.",
     "unit": "KB"
   },
   "faq": {
@@ -75,7 +75,7 @@
         "label": "FAQ"
       }
     ],
-    "text": "Bonesmith — a zero-dependency static-site skeleton. MIT licensed."
+    "text": "Bonesmith \u2014 a zero-dependency static-site skeleton. MIT licensed."
   },
   "form": {
     "fields": [
@@ -103,7 +103,7 @@
     "success": "Thanks! Your message was saved locally (this demo has no server)."
   },
   "hero": {
-    "body": "Bonesmith is a zero-dependency static-site template. No framework, no build step, no network calls. Edit the JSON, tweak the theme tokens, and ship a site that works anywhere — even offline.",
+    "body": "Bonesmith is a zero-dependency static-site template. No framework, no build step, no network calls. Edit the JSON, tweak the theme tokens, and ship a site that works anywhere \u2014 even offline.",
     "cta": {
       "href": "#features",
       "label": "See the components"
