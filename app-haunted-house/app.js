@@ -21,6 +21,99 @@
   var contestForm = document.getElementById('contest-form');
   var voteStatus = document.getElementById('vote-status');
 
+  // Contestants come from content.json (contest.options); the static HTML
+  // is the no-JS fallback and these defaults mirror it.
+  var contestantIds = ['vampire', 'ghost', 'witch', 'skeleton'];
+  var contestantNames = {
+    vampire: 'Countess Midnight',
+    ghost: 'The Sheet Ghost',
+    witch: 'Morgana Hex',
+    skeleton: 'Sir Bones',
+  };
+
+  function getEmbeddedContent() {
+    var block = document.querySelector('script[type="application/json"]');
+    if (!block) return null;
+    try {
+      return JSON.parse(block.textContent);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function slugifyId(value) {
+    return String(value || 'option').replace(/[^a-zA-Z0-9_-]/g, '-');
+  }
+
+  // Render the contest section from content data (heading, intro, options,
+  // results list). Falls back to the static HTML when data is absent.
+  function renderContest() {
+    var content = getEmbeddedContent();
+    var data = content && content.contest;
+    if (!data || !Array.isArray(data.options) || data.options.length === 0) return;
+
+    var heading = document.getElementById('contest-heading');
+    if (heading && data.heading) heading.textContent = data.heading;
+    var intro = document.querySelector('.bs-contest__intro');
+    if (intro && data.intro) intro.textContent = data.intro;
+
+    contestantIds = [];
+    contestantNames = {};
+    data.options.forEach(function (opt) {
+      var id = slugifyId(opt.id);
+      contestantIds.push(id);
+      contestantNames[id] = opt.name || id;
+    });
+
+    var fieldset = contestForm ? contestForm.querySelector('.bs-contest__fieldset') : null;
+    if (fieldset) {
+      var optionsHtml = data.options
+        .map(function (opt) {
+          var id = slugifyId(opt.id);
+          return (
+            '<div class="bs-contest__option">' +
+            '<input type="radio" id="contest-' +
+            id +
+            '" name="contestant" value="' +
+            escapeHtml(id) +
+            '" required>' +
+            '<label for="contest-' +
+            id +
+            '">' +
+            '<span class="bs-contest__name">' +
+            escapeHtml(opt.name) +
+            '</span>' +
+            '<span class="bs-contest__costume">' +
+            escapeHtml(opt.costume) +
+            '</span>' +
+            '</label>' +
+            '</div>'
+          );
+        })
+        .join('');
+      fieldset.innerHTML = '<legend class="visually-hidden">Choose a contestant to vote for</legend>' + optionsHtml;
+    }
+
+    var resultsList = document.querySelector('.bs-contest__results-list');
+    if (resultsList) {
+      resultsList.innerHTML = data.options
+        .map(function (opt) {
+          var id = slugifyId(opt.id);
+          return (
+            '<li class="bs-contest__result-item">' +
+            '<span class="bs-contest__result-name">' +
+            escapeHtml(opt.name) +
+            '</span>' +
+            '<span class="bs-contest__result-votes" data-contestant="' +
+            escapeHtml(id) +
+            '">0 votes</span>' +
+            '</li>'
+          );
+        })
+        .join('');
+    }
+  }
+
   // Initialize vote counts from storage
   function initContest() {
     var votes = getVotes();
@@ -81,9 +174,7 @@
 
   // Update the results display
   function updateResultsDisplay(votes) {
-    var contestants = ['vampire', 'ghost', 'witch', 'skeleton'];
-
-    contestants.forEach(function (id) {
+    contestantIds.forEach(function (id) {
       var voteEl = document.querySelector('[data-contestant="' + id + '"]');
       if (voteEl) {
         var count = votes[id] || 0;
@@ -96,14 +187,8 @@
   function showVoteStatus(contestantId) {
     if (!voteStatus) return;
 
-    var names = {
-      vampire: 'Countess Midnight',
-      ghost: 'The Sheet Ghost',
-      witch: 'Morgana Hex',
-      skeleton: 'Sir Bones',
-    };
-
-    voteStatus.textContent = 'You voted for ' + (names[contestantId] || contestantId) + '. Change your vote anytime.';
+    voteStatus.textContent =
+      'You voted for ' + (contestantNames[contestantId] || contestantId) + '. Change your vote anytime.';
   }
 
   // Handle contest form submission
@@ -307,6 +392,7 @@
   // ============================================================================
 
   function init() {
+    renderContest();
     initContest();
     initRsvp();
   }

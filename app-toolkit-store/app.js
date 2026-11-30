@@ -171,7 +171,30 @@
   // Initialize
   // ============================================================================
 
+  // Render the sample section text from content data (sample.heading /
+  // sample.body / sample.cta). Static HTML is the no-JS fallback.
+  function renderSample() {
+    var block = document.querySelector('script[type="application/json"]');
+    if (!block) return;
+    var content;
+    try {
+      content = JSON.parse(block.textContent);
+    } catch (e) {
+      return;
+    }
+    var data = content && content.sample;
+    if (!data) return;
+    var heading = document.getElementById('sample-heading');
+    if (heading && data.heading) heading.textContent = data.heading;
+    var body = document.querySelector('.bs-sample__body');
+    if (body && data.body) body.textContent = data.body;
+    var cta = document.querySelector('.bs-sample__cta');
+    if (cta && data.cta) cta.textContent = data.cta;
+  }
+
   function init() {
+    renderSample();
+
     // Update download count display on load
     updateDownloadDisplay();
 
