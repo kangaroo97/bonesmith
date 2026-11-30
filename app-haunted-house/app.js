@@ -49,14 +49,19 @@
     return data.userVote || null;
   }
 
-  // Save a vote
+  // Save a vote (one vote per guest: re-submitting the same choice is a
+  // no-op, changing choice moves the vote)
   function saveVote(contestantId) {
     var data = window.Bonesmith.storage.get(VOTES_KEY, { counts: {}, userVote: null });
     var counts = data.counts || {};
     var previousVote = data.userVote;
 
+    if (previousVote === contestantId) {
+      return counts;
+    }
+
     // If changing vote, decrement previous choice
-    if (previousVote && previousVote !== contestantId) {
+    if (previousVote) {
       if (counts[previousVote] && counts[previousVote] > 0) {
         counts[previousVote]--;
       }
@@ -194,6 +199,9 @@
 
       var errors = [];
       var errorContainer = rsvpForm.querySelector('.bs-form__errors');
+      if (errorContainer && !errorContainer.id) {
+        errorContainer.id = 'form-errors';
+      }
       var successMessage = 'You are on the list. See you at sundown — if you dare.';
 
       // Clear previous errors
@@ -205,6 +213,7 @@
       var inputs = rsvpForm.querySelectorAll('input');
       inputs.forEach(function (input) {
         input.setAttribute('aria-invalid', 'false');
+        input.removeAttribute('aria-describedby');
       });
 
       // Validate required fields
@@ -221,6 +230,7 @@
           isValid = false;
           errors.push('Your name is required.');
           nameInput.setAttribute('aria-invalid', 'true');
+          if (errorContainer) nameInput.setAttribute('aria-describedby', errorContainer.id);
         }
       }
 
@@ -231,12 +241,14 @@
           isValid = false;
           errors.push('Number of guests is required.');
           guestsInput.setAttribute('aria-invalid', 'true');
+          if (errorContainer) guestsInput.setAttribute('aria-describedby', errorContainer.id);
         } else {
           var guestNum = parseInt(guestsValue, 10);
           if (Number.isNaN(guestNum) || guestNum < 1) {
             isValid = false;
             errors.push('Please enter at least 1 guest.');
             guestsInput.setAttribute('aria-invalid', 'true');
+            if (errorContainer) guestsInput.setAttribute('aria-describedby', errorContainer.id);
           }
         }
       }

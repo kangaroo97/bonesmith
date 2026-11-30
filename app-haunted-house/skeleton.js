@@ -260,13 +260,13 @@
           barWidth +
           '" height="' +
           barHeight +
-          '" fill="var(--color-accent)" rx="4"></rect>';
+          '" style="fill:var(--color-accent)" rx="4"></rect>';
         svgContent +=
           '<text x="' +
           (x + barWidth / 2) +
           '" y="' +
           (chartHeight - 5) +
-          '" text-anchor="middle" fill="var(--color-text)" font-size="10">' +
+          '" text-anchor="middle" style="fill:var(--color-text)" font-size="10">' +
           escapeHtml(bar.label) +
           '</text>';
         svgContent +=
@@ -274,7 +274,7 @@
           (x + barWidth / 2) +
           '" y="' +
           (y - 5) +
-          '" text-anchor="middle" fill="var(--color-muted)" font-size="10">' +
+          '" text-anchor="middle" style="fill:var(--color-muted)" font-size="10">' +
           value +
           unit +
           '</text>';
@@ -539,18 +539,11 @@
       var newTrigger = trigger.cloneNode(true);
       trigger.parentNode.replaceChild(newTrigger, trigger);
 
-      // Add fresh listener
+      // Native <button> activation (Enter/Space) fires click, so a single
+      // click listener is the complete keyboard+pointer pattern.
       newTrigger.addEventListener('click', function (e) {
         e.preventDefault();
         toggleFaqItem(this);
-      });
-
-      // Keyboard support (Enter and Space)
-      newTrigger.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggleFaqItem(this);
-        }
       });
     });
   }
@@ -617,11 +610,18 @@
     var form = document.querySelector('.bs-form__form');
     if (!form) return;
 
+    // Apps may own their form handling (data-app-form); the skeleton
+    // handler must not double-handle those submissions.
+    if (form.hasAttribute('data-app-form')) return;
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
       var errors = [];
       var errorContainer = form.querySelector('.bs-form__errors');
+      if (errorContainer && !errorContainer.id) {
+        errorContainer.id = 'form-errors';
+      }
       var formSection = document.querySelector('.bs-form');
       var successMessage = formSection ? formSection.dataset.successMessage : 'Thanks! Your submission was saved.';
 
@@ -634,6 +634,7 @@
       var inputs = form.querySelectorAll('input, textarea');
       inputs.forEach(function (input) {
         input.setAttribute('aria-invalid', 'false');
+        input.removeAttribute('aria-describedby');
       });
 
       // Validate required fields
@@ -647,10 +648,12 @@
             var labelText = label ? label.textContent.replace(/\s*\(required\)\s*/i, '') : input.name;
             errors.push(labelText + ' is required.');
             input.setAttribute('aria-invalid', 'true');
+            if (errorContainer) input.setAttribute('aria-describedby', errorContainer.id);
           } else if (input.type === 'email' && !isValidEmail(value)) {
             isValid = false;
             errors.push('Please enter a valid email address.');
             input.setAttribute('aria-invalid', 'true');
+            if (errorContainer) input.setAttribute('aria-describedby', errorContainer.id);
           }
         }
       });

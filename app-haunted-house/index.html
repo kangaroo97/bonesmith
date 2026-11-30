@@ -7,7 +7,7 @@
   <title>Haunted House Party — Halloween Night</title>
   <meta name="description" content="One night only: a haunted house party with a costume contest, haunted tours, and a midnight séance. RSVP to claim your spot.">
   <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="../skeleton/skeleton.css">
+  <link rel="stylesheet" href="skeleton.css">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="theme-color" content="#14101c">
   <script type="application/json" id="bs-content">
@@ -308,7 +308,7 @@
     <!-- RSVP Form section -->
     <section id="rsvp" class="bs-form" aria-labelledby="form-heading">
       <h2 id="form-heading">RSVP</h2>
-      <form class="bs-form__form" id="rsvp-form" novalidate>
+      <form class="bs-form__form" id="rsvp-form" novalidate data-app-form>
         <div class="bs-form__field">
           <label for="form-name">Your name (required)</label>
           <input type="text" id="form-name" name="name" required aria-invalid="false">
@@ -377,7 +377,7 @@
     </nav>
   </footer>
 
-  <script src="../skeleton/skeleton.js"></script>
+  <script src="skeleton.js"></script>
   <script src="app.js"></script>
 
   <!-- App-specific styles for costume contest component -->
