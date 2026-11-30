@@ -9,6 +9,14 @@
  *   4. content.json parses and contains the required component keys.
  *   5. Theme token pairs meet WCAG AA contrast thresholds.
  *   6. Embedded JSON fallback in each page matches its content.json.
+ *   7. Accessibility structure: lang attribute, skip link, landmarks
+ *      (header/main/footer) on every page.
+ *   8. skeleton.css and skeleton.js are byte-identical in all three
+ *      site folders (the "verbatim" contract).
+ *   9. Hardening guards present in skeleton.js (safeHref scheme
+ *      allowlist, finite chart-value guard, sanitized form id slug).
+ *      Behavioral proof lives in the property fuzzer (audit tooling);
+ *      these static checks only prove the guards exist.
  *
  * Usage: node tests/autotest.mjs [--quiet]
  * Exit code 0 = all checks pass; 1 = at least one failure.
@@ -123,6 +131,7 @@ for (const site of SITE_DIRS) {
   if (!existsSync(themePath)) {
     fail(themePath, 'theme', 'theme.css missing');
   } else {
+    const themeFailuresBefore = failures;
     const tokens = parseTokens(readFileSync(themePath, 'utf8'));
     for (const t of REQUIRED_TOKENS) {
       if (!(t in tokens)) fail(themePath, 'theme', `missing token ${t}`);
@@ -135,7 +144,7 @@ for (const site of SITE_DIRS) {
         }
       }
     }
-    pass(themePath, 'theme');
+    if (failures === themeFailuresBefore) pass(themePath, 'theme');
   }
 
   // HTML pages
@@ -146,7 +155,19 @@ for (const site of SITE_DIRS) {
     if (h1Count !== 1) fail(htmlPath, 'one-h1', `found ${h1Count} <h1> elements`);
     else pass(htmlPath, 'one-h1');
 
+    // accessibility structure: lang, skip link, landmarks
+    if (!/<html[^>]*\blang\s*=\s*"[^"]+"/i.test(html)) {
+      fail(htmlPath, 'a11y-structure', 'missing lang attribute on <html>');
+    } else if (!/<a[^>]*href\s*=\s*"#main"[^>]*>/i.test(html)) {
+      fail(htmlPath, 'a11y-structure', 'missing skip link to #main');
+    } else if (!/<header[\s>]/i.test(html) || !/<main[\s>]/i.test(html) || !/<footer[\s>]/i.test(html)) {
+      fail(htmlPath, 'a11y-structure', 'missing header/main/footer landmark');
+    } else {
+      pass(htmlPath, 'a11y-structure');
+    }
+
     // internal references resolve
+    const linkFailuresBefore = failures;
     for (const m of html.matchAll(/(?:href|src)\s*=\s*"([^"]+)"/gi)) {
       const ref = m[1];
       if (/^(#|mailto:|tel:|data:|javascript:)/i.test(ref)) continue;
@@ -157,7 +178,7 @@ for (const site of SITE_DIRS) {
       const target = resolve(dirname(htmlPath), ref.split('#')[0].split('?')[0]);
       if (!existsSync(target)) fail(htmlPath, 'links', `unresolved reference: ${ref}`);
     }
-    pass(htmlPath, 'links');
+    if (failures === linkFailuresBefore) pass(htmlPath, 'links');
 
     // embedded JSON fallback matches content.json
     const embedded = html.match(/<script type="application\/json"[^>]*>([\s\S]*?)<\/script>/i);
@@ -190,6 +211,34 @@ for (const site of SITE_DIRS) {
     const src = readFileSync(f, 'utf8');
     if (/https?:\/\//.test(src)) fail(f, 'no-external', 'external URL found');
     else pass(f, 'no-external');
+  }
+}
+
+// ---------- verbatim contract ----------
+for (const file of ['skeleton.css', 'skeleton.js']) {
+  const copies = SITE_DIRS.map((s) => join(ROOT, s, file));
+  const contents = copies.map((p) => (existsSync(p) ? readFileSync(p, 'utf8') : null));
+  if (contents.some((c) => c === null)) {
+    fail(copies[0], 'verbatim', `${file} missing in at least one site folder`);
+  } else if (contents.every((c) => c === contents[0])) {
+    pass(copies[0], 'verbatim');
+  } else {
+    fail(copies[0], 'verbatim', `${file} differs between site folders`);
+  }
+}
+
+// ---------- hardening guards (static presence) ----------
+{
+  const jsPath = join(ROOT, 'skeleton', 'skeleton.js');
+  const js = readFileSync(jsPath, 'utf8');
+  const guards = [
+    ['safeHref', /function safeHref\(/, 'safeHref scheme allowlist missing'],
+    ['chart-guard', /isFinite\(v\)/, 'finite chart-value guard missing'],
+    ['id-slug', /\[\^a-zA-Z0-9_-\]/, 'sanitized form id slug missing'],
+  ];
+  for (const [rule, pattern, detail] of guards) {
+    if (pattern.test(js)) pass(jsPath, rule);
+    else fail(jsPath, rule, detail);
   }
 }
 
