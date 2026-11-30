@@ -85,3 +85,48 @@ All 16 spec tasks are checked off in `tasks.md`.
   remaining free allowance; do not upgrade to Pro (zero-spend rule).
 - Kiro headless runs occasionally end with a transient connection reset
   after completing writes; always verify files on disk (done throughout).
+
+## Phase 3: polish + hardening pass (2026-11-30, main model, no Kiro credits)
+
+The 4,000-credit grant had not landed yet (Didit identity verification
+completed 2026-11-30; code expected ~Dec 2-3), so this pass was done with
+the orchestrator's main model and the installed toolchain, NOT Kiro. It is
+recorded here for honesty; the Kiro-generated code above is unchanged in
+authorship, only fixed and formatted.
+
+- **Visual defects found by screenshot review and fixed:** missing `body`
+  token rule (Haunted House dark theme rendered on white), mobile nav
+  expanded on load (fixed with a pre-paint `.js` class; CLS 0.238 -> 0.0000
+  measured with PerformanceObserver), chart SVG missing `viewBox`
+  (tiny/clipped), button/input overflow (global `border-box`), favicon
+  404 console error.
+- **Audits after fixes:** autotest 26/26 throughout; axe-core 0 violations
+  on all 3 pages x desktop+mobile; Lighthouse 100/100/100/100 on 5 of 6
+  runs (haunted-house mobile performance 99).
+- **Chart claims corrected to measured page weights** (Playwright transfer
+  measurement, then on-disk sums): skeleton 60 KB, app 74 KB (the original
+  38/44 KB figures were stale).
+- **Property-based fuzzing** of the content renderer (seeded, 100
+  iterations, injection payloads) found and fixed: unescaped chart
+  value/unit text, NaN chart geometry on malformed values, unescaped
+  form field name in `id`/`for` attributes, and unrestricted link schemes
+  (now a `safeHref` allowlist). 100/100 iterations pass after fixes.
+- **Page-weight budgets** and a **visual-regression** screenshot harness
+  added as audit tooling (kept outside the shipped zero-dependency site).
+- **Security gate before going public:** gitleaks (working tree + git
+  history) 0 findings, Semgrep local rules clean (innerHTML uses
+  spot-checked escaped), Trivy fs 0/0/0.
+- **Biome** lint/format with a project `biome.jsonc` codifying the
+  deliberate ES5 style; 0 errors.
+- **Root landing page** added so the GitHub Pages root URL links all
+  three sites.
+- Line counts after this pass: `skeleton.css` 833, `skeleton.js` 765,
+  `design.md` 1,088 (Biome markdown formatting), `requirements.md` 130.
+
+## Phase 4 (planned, when credits land ~Dec 2-3): genuine Kiro depth pass
+
+Prepared prompts (see `KIRO-CREDIT-PASS.md` in the workspace): a
+`bonesmith-hardening` spec authored by Kiro, Kiro-written autotest
+additions (safeHref + chart-guard checks), a Kiro visual-tuning session,
+and a Kiro review of the Phase 3 diff. Each session logged here with
+prompt counts, same as Phase 2.
