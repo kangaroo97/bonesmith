@@ -142,3 +142,26 @@ prompt counts, same as Phase 2.
   byte-compare, hardening guards) with negative tests proving the new
   checks fail when they should. Draft claims corrected to match the
   build exactly (line counts, network-call scope, authorship).
+
+## Phase 4 execution log (2026-12-01, December free credits)
+
+- **Pre-flight:** `kiro-cli 3.7.1`. One probe prompt (default model)
+  returned "ready" — December free credits exist; no need to wait for
+  the 4,000-credit grant code for K1. Prompt count: 1.
+- **Session K1 (glm-5, 1 prompt):** Kiro created
+  `.kiro/specs/bonesmith-hardening/` — `requirements.md` (277 lines),
+  `design.md` (365), `tasks.md` (233) — covering HTML injection
+  prevention, URL scheme validation, chart value sanitization, form
+  field ID slugging, and SVG icon sanitization, with test cases per
+  function. No code files modified (`git status` verified: only the
+  new spec directory). Committed as `e338343` "Kiro:
+  bonesmith-hardening spec" (local commit; push rides the final
+  Dec 3 flow).
+- **Honest form note:** K1's requirements use MUST-style statements,
+  not strict EARS WHEN/SHALL phrasing (0 WHEN/SHALL keywords, vs
+  23/24 in `bonesmith-skeleton/requirements.md`). The content covers
+  all five hardening vectors with test cases; the files are left
+  unedited to preserve genuine Kiro authorship. A strict-EARS
+  conversion is an optional Dec 2-3 follow-up.
+- **Running Kiro prompt total:** 12 (Phase 2: 10; Dec 1: probe + K1).
+  K2/K3/K4 not run in this pass.
