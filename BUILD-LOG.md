@@ -193,3 +193,22 @@ prompt counts, same as Phase 2.
 - **Running Kiro prompt total:** 17 (Phase 2: 10; Dec 1: 2;
   Dec 2: K2 x2 runs, K4 x3 runs). All Phase 4 commits pushed to
   GitHub main on 2026-12-02.
+
+## Phase 4 revision note (2026-12-02, orchestrator documentation pass)
+
+After the owner's review of the Devpost draft, the orchestrator (main
+model, no Kiro credits) revised documentation only; no code changes:
+
+- README synced to the build: autotest 34 → 37 checks (three
+  Kiro-written static-analysis sections now named), 10 headless
+  sessions → 17 runs, page weight restated as uncompressed on-disk
+  footprint, contrast claim limited to the seven tested token pairs,
+  axe-core described as an automated accessibility scan, voting
+  described as localStorage with one vote per local browser storage.
+- Devpost text revised for problem-led storytelling and the same
+  claim-accuracy fixes (delivered separately for owner approval;
+  nothing submitted).
+- Demo re-recorded as v2 (segmented voice-over, both apps, offline
+  file:// segment, autotest evidence); the v1 recording is superseded.
+- Final verification re-run: autotest 37/37, all Pages and repo links
+  HTTP 200, README/BUILD-LOG/Devpost numbers consistent.

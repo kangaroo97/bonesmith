@@ -31,7 +31,7 @@ uses). Over HTTP(S) each page fetches only its own same-directory
 
 | App                 | Folder               | What it is                                                                       |
 | ------------------- | -------------------- | -------------------------------------------------------------------------------- |
-| Haunted House Party | `app-haunted-house/` | Halloween event site: schedule, RSVP form, costume-contest voting (localStorage) |
+| Haunted House Party | `app-haunted-house/` | Halloween event site: schedule, RSVP form, costume-contest voting (localStorage; one vote per local browser storage) |
 | Toolkit Store       | `app-toolkit-store/` | Digital-product landing page: pricing tiers, FAQ, free-sample CSV download       |
 
 What is shared vs. different, file by file:
@@ -53,26 +53,36 @@ bonesmith/
 ├── skeleton/             the template (all components, demo content)
 ├── app-haunted-house/    app 1: event site (voting + RSVP)
 ├── app-toolkit-store/    app 2: product page (CSV sample download)
-├── tests/autotest.mjs    zero-dependency contract checks (34)
+├── tests/autotest.mjs    zero-dependency contract checks (37)
 └── .kiro/                steering, specs, hooks (the Kiro workflow)
 ```
 
 ## What the skeleton guarantees (measured)
 
-- `node tests/autotest.mjs` → **34 checks passed, 0 failures**: one
+- `node tests/autotest.mjs` → **37 checks passed, 0 failures**: one
   `<h1>` per page, internal links resolve, content schema, theme tokens,
-  WCAG AA contrast on 7 specified token pairs per theme, no external
+  contrast thresholds on the seven token pairs the autotest checks per
+  theme (text, muted, and accent-ink pairs at 4.5:1; accent and focus
+  pairs at 3.0:1, the WCAG AA ratios for those pair types), no external
   URLs, embedded JSON == `content.json`, lang/skip-link/landmarks,
-  verbatim byte-compare of shared files, hardening guards present.
+  verbatim byte-compare of shared files, hardening guards present
+  (safeHref scheme allowlist, chart finite-number guard, sanitized form
+  field ID slug), plus three Kiro-written static-analysis sections that
+  verify those guards' behavior (safeHref rejects `javascript:`/`data:`/
+  `vbscript:` and allows safe schemes case-insensitively, chart bar
+  values are finite and non-negative, form IDs are built from sanitized
+  slugs).
 - Property-based fuzzing of the renderer (seeded, 100 iterations,
   injection payloads): **100/100 pass**, no script execution or markup
   injection from hostile content. Three defect classes were found by the
   fuzzer during development and fixed.
-- axe-core: **0 violations** (3 pages × desktop + mobile). Lighthouse:
-  **100/100/100/100** on 5 of 6 runs (one mobile performance 99), CLS
-  0.0000.
-- Page weight, total uncompressed transfer: skeleton page **60 KB**,
-  heaviest app page **78 KB**.
+- axe-core automated accessibility scan: **0 violations** (3 pages ×
+  desktop + mobile viewports; an automated scan, not a full manual
+  accessibility audit). Lighthouse: **100/100/100/100** on 5 of 6 runs
+  (one mobile performance 99), CLS 0.0000.
+- Uncompressed on-disk footprint (sum of each folder's files on disk):
+  skeleton **61,853 B** (about 60 KB), heaviest app **79,990 B**
+  (about 78 KB).
 
 ## Run it
 
@@ -100,10 +110,14 @@ node tests/autotest.mjs
   Kiro-generated 1,088-line design → 16-task list, all checked off.
 - **Hooks** (`.kiro/hooks/`): two PostFileSave hooks run the autotest and
   flag external URLs whenever the agent saves a page file.
-- **Build**: 10 headless `kiro-cli chat` sessions (8 on `glm-5`;
-  full accounting, including failures, in `BUILD-LOG.md`). Steering,
-  requirements, hooks, content, and themes were orchestrator-written
-  inputs; Kiro generated the design, tasks, and all page code. A later
+- **Build**: 17 headless `kiro-cli chat` runs including retries (full
+  accounting in `BUILD-LOG.md`): Phase 2 build (design, tasks, skeleton
+  HTML/CSS/JS, both apps), Dec 1 `bonesmith-hardening` spec, Dec 2
+  Kiro-written hardening autotest checks (autotest 34 → 37) and an
+  independent Kiro review of the Phase 3 diff. Steering, requirements,
+  hooks, content, and themes were orchestrator-written inputs; Kiro
+  generated the design, tasks, all page code, the hardening spec, the
+  three hardening autotest checks, and the independent review. A later
   polish/hardening pass by the orchestrator's main model is logged
   separately in `BUILD-LOG.md` (Phase 3) — nothing is retro-credited.
 
