@@ -2,12 +2,12 @@
    Token overrides only; skeleton.css is unchanged. */
 :root {
   --color-bg: #ffffff;
-  --color-surface: #eef5f4;
+  --color-surface: #e8f2f0;
   --color-text: #12262b;
   --color-muted: #3d5a61;
-  --color-accent: #0a6e63;
+  --color-accent: #0d5c52;
   --color-accent-ink: #ffffff;
-  --color-border: #cfe0dc;
+  --color-border: #b8d4ce;
   --color-focus: #9a4a00;
 
   --space-1: 0.25rem;

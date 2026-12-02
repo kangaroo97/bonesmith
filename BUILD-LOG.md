@@ -212,3 +212,43 @@ model, no Kiro credits) revised documentation only; no code changes:
   file:// segment, autotest evidence); the v1 recording is superseded.
 - Final verification re-run: autotest 37/37, all Pages and repo links
   HTTP 200, README/BUILD-LOG/Devpost numbers consistent.
+
+## Phase 4 execution log (2026-12-02, K3 visual tuning, bounded)
+
+Run after the Devpost submission (entry editable until the deadline),
+approved by the owner as a bounded pass that must not endanger the
+submitted entry. Scope: token values in the three `theme.css` files
+only; no HTML, JS, JSON, component CSS, or test changes.
+
+- **Session K3 (glm-5, kiro-cli 3.8.1, 1 run, no retries):** prompt
+  directed Kiro to read `.kiro/steering/design-tokens.md` and
+  `accessibility.md`, then tune only `skeleton/theme.css`,
+  `app-haunted-house/theme.css`, and `app-toolkit-store/theme.css`
+  (colors, spacing, fonts, weight, radius, max-width; no new tokens;
+  WCAG AA contrast pairs preserved; system font stacks only; each
+  theme keeps its identity), then run `node tests/autotest.mjs` until
+  green. Kiro computed contrast ratios programmatically before
+  writing, edited all three files, and reported the autotest green.
+- **What changed (token values only, verified by `git diff`):**
+  - skeleton: accent `#0b5fa5` → `#0d5c8c`, surface `#f4f6f8` →
+    `#f0f4f8` (blue-tinted to harmonize with accent), muted
+    `#44586a` → `#4a5f72`, border `#c9d4dd` → `#b8c8d4`, radius
+    `0.75rem` → `0.5rem`, space-5 `2.5rem` → `2.75rem`, space-6
+    `4rem` → `4.5rem`.
+  - haunted-house: bg `#14101c` → `#0f0b16`, surface `#211a30` →
+    `#1a1425`, border `#3d3355` → `#2d2440`, radius `0.5rem` →
+    `0.375rem` (deeper night harmony, pumpkin accent unchanged).
+  - toolkit-store: accent `#0a6e63` → `#0d5c52`, surface `#eef5f4`
+    → `#e8f2f0`, border `#cfe0dc` → `#b8d4ce`.
+- **Verification (independent, by AETHER):** `git status` showed only
+  the three theme files modified. Full `node tests/autotest.mjs`
+  re-run: 37 checks passed, 0 failures, exit 0 (entire output read;
+  explicit fail/error search clean). Before/after Playwright
+  screenshots (desktop 1280 + mobile 390, all 3 pages) visually
+  inspected: richer/more harmonious palettes, no truncated text, no
+  overlap; the pre-existing slight clip of the first chart category
+  label at 1280px is unchanged (not made worse; it is in component
+  layout, outside theme-token scope). Judged a genuine improvement
+  and shipped.
+- **Running Kiro prompt total:** 18 (Phase 2: 10; Dec 1: 2;
+  Dec 2: K2 x2 runs, K4 x3 runs, K3 x1 run).

@@ -110,14 +110,18 @@ node tests/autotest.mjs
   Kiro-generated 1,088-line design → 16-task list, all checked off.
 - **Hooks** (`.kiro/hooks/`): two PostFileSave hooks run the autotest and
   flag external URLs whenever the agent saves a page file.
-- **Build**: 17 headless `kiro-cli chat` runs including retries (full
+- **Build**: 18 headless `kiro-cli chat` runs including retries (full
   accounting in `BUILD-LOG.md`): Phase 2 build (design, tasks, skeleton
   HTML/CSS/JS, both apps), Dec 1 `bonesmith-hardening` spec, Dec 2
-  Kiro-written hardening autotest checks (autotest 34 → 37) and an
-  independent Kiro review of the Phase 3 diff. Steering, requirements,
-  hooks, content, and themes were orchestrator-written inputs; Kiro
+  Kiro-written hardening autotest checks (autotest 34 → 37), an
+  independent Kiro review of the Phase 3 diff, and a bounded Kiro
+  visual-tuning pass over the three theme files (token values only).
+  Steering, requirements, hooks, and content were orchestrator-written
+  inputs; themes were orchestrator-written inputs later tuned by Kiro
+  (token values only) in the Dec 2 visual-tuning session. Kiro
   generated the design, tasks, all page code, the hardening spec, the
-  three hardening autotest checks, and the independent review. A later
+  three hardening autotest checks, the independent review, and the
+  theme tuning. A later
   polish/hardening pass by the orchestrator's main model is logged
   separately in `BUILD-LOG.md` (Phase 3) — nothing is retro-credited.
 
