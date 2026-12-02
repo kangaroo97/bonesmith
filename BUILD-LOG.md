@@ -165,3 +165,31 @@ prompt counts, same as Phase 2.
   conversion is an optional Dec 2-3 follow-up.
 - **Running Kiro prompt total:** 12 (Phase 2: 10; Dec 1: probe + K1).
   K2/K3/K4 not run in this pass.
+
+## Phase 4 execution log (2026-12-02, 4,000-credit grant redeemed)
+
+- **Grant:** 4,000 Kiroween credits approved by Devpost Credits
+  (email 2026-12-02 09:16 WIB) and redeemed by the account owner the
+  same morning (bonus credits `kiroween2-6`, 0/4000 used, 31 days).
+- **Session K2 (glm-5, kiro-cli 3.8.0):** first run blocked by
+  non-interactive tool permissions (no files written); re-run with
+  `--trust-all-tools` completed. Kiro added three static-analysis
+  sections to `tests/autotest.mjs`: safeHref scheme allowlist,
+  chart finite-number guard, form field ID slug sanitization.
+  Autotest grew 34 -> 37 checks, all passing (verified independently
+  by AETHER: `node tests/autotest.mjs` exit 0, only that file
+  modified). Committed `986651a` "Kiro: hardening checks in
+  autotest".
+- **Session K4 (glm-5):** two runs interrupted by transient server
+  connection resets before writing; third run (shorter prompt)
+  completed. Kiro reviewed `skeleton/skeleton.js` against the
+  Phase 3 notes and wrote `.kiro/specs/bonesmith-hardening/
+  kiro-review.md` (304 lines): no remaining content-safety or
+  accessibility defects found; autotest re-verified at 37 checks.
+  Committed `d1ffa16` "Kiro: Phase 3 review".
+- **Session K3 (visual tuning):** not run. Deadline discipline
+  (submit target Dec 4) outranks optional theme changes; the
+  current theme already passes WCAG AA contrast checks.
+- **Running Kiro prompt total:** 17 (Phase 2: 10; Dec 1: 2;
+  Dec 2: K2 x2 runs, K4 x3 runs). All Phase 4 commits pushed to
+  GitHub main on 2026-12-02.
